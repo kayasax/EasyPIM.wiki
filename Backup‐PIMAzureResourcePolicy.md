@@ -19,7 +19,4 @@ Get-PIMAzureResourcePolicy -tenantID $tenantID -scope $scope -exportFilename c:\
 |`$TenantID`| Entra ID TenantID|
 |`$SubscriptionId`| Subscription ID|
 |`$SubscriptionId`| If you want to manage the role at other scope than subscription |
-|`$rolename`| name of the roles to update/export ex `-rolename "webmaster","contributor"`|   
-
-### Screenshot
-![image](https://github.com/kayasax/EasyPIM/assets/1241767/0361e84a-d25d-4939-b996-9efd6ca43c74)
+|`$exportFilename`| Path to csv file|   
