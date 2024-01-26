@@ -10,7 +10,7 @@ Backup-PIMAzureResourcePolicy -TenantID <tenantID> -SubscriptionId <subscription
 🔷 Export configuration of all roles at a Management Group scope to c:\temp\MG.csv
 ```pwsh
 $scope = "providers/Microsoft.Management/managementGroups/MG_All_Subscriptions"
-Get-PIMAzureResourcePolicy -tenantID $tenantID -scope $scope -exportFilename c:\temp\MG.csv
+Backup-PIMAzureResourcePolicy -tenantID $tenantID -scope $scope -exportFilename c:\temp\MG.csv
 ```
 
 ### Parameters:
