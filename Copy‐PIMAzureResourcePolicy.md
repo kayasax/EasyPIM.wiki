@@ -2,14 +2,9 @@
 Copy the rules from role $copyFrom to $rolename at the specified subscription/scope 
 
 ### Samples:
-🔷 Export configuration of all roles at a subscription scope to c:\temp\pim.csv
+:large_blue_diamond: Copy settings from the role Contributor to the roles webmaster and role1  
 ```pwsh
-Backup-PIMAzureResourcePolicy -TenantID <tenantID> -SubscriptionId <subscriptionID> -exportFilename c:\temp\RG.csv
-```
-🔷 Export configuration of all roles at a Management Group scope to c:\temp\MG.csv
-```pwsh
-$scope = "providers/Microsoft.Management/managementGroups/MG_All_Subscriptions"
-Get-PIMAzureResourcePolicy -tenantID $tenantID -scope $scope -exportFilename c:\temp\MG.csv
+Copy-PIMAzureResourcePolicy -TenantID <tenantID> -SubscriptionId <subscriptionID> -rolename "webmaster", "role1" -copyFrom "contributor"
 ```
 
 ### Parameters:
@@ -18,4 +13,5 @@ Get-PIMAzureResourcePolicy -tenantID $tenantID -scope $scope -exportFilename c:\
 |`$TenantID`| Entra ID TenantID|
 |`$SubscriptionId`| Subscription ID|
 |`$SubscriptionId`| If you want to manage the role at other scope than subscription |
-|`$exportFilename`| Path to csv file|   
+|`$roleName`| Name of the role to configure |
+|`$copyFrom `| Name of the role containing the settings to copy|   
