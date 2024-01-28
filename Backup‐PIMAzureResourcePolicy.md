@@ -18,5 +18,5 @@ Backup-PIMAzureResourcePolicy -tenantID $tenantID -scope $scope -exportFilename 
 |---|---|
 |`$TenantID`| Entra ID TenantID|
 |`$SubscriptionId`| Subscription ID|
-|`$SubscriptionId`| If you want to manage the role at other scope than subscription |
+|`$Scope`| If you want to manage the role at other scope than subscription |
 |`$exportFilename`| Path to csv file|   
