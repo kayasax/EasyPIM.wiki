@@ -3,7 +3,7 @@ Create an active assignement at the provided scope
 Active assignment does not require users to activate their role. [https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-resource-roles-assign-roles](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-resource-roles-assign-roles)
 
 ### Samples:
-:large_blue_diamond: Create an active assignment for the role Arcpush, starting at a specific date with a 24h duration.  
+:large_blue_diamond: Create an active assignment for the Acrpush role, starting at a specific date with a 24h duration.  
 ```pwsh
 New-PIMAzureResourceActiveAssigment -tenantID $tenantID -subscriptionID $subscriptionId -rolename "AcrPush" -principalID 3604fe63-cb67-4b60-99c9-707d46ab9092  -startDateTime "2/2/2024 18:20" -duration "PT24H"
 ```
