@@ -5,7 +5,6 @@ List active assignement defined at the provided scope or bellow
 :large_blue_diamond: List active assignement at the subscription scope. 
 ```pwsh
 Get-PIMAzureResourceActiveAssignment -tenantID $tid -subscriptionID -subscription $subscription
-.\EXPORTS\roles.csv
 ```
 
 ### Parameters:
