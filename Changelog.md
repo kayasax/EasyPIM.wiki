@@ -1,3 +1,6 @@
+V1.2.0  
+Added cmdlets to manage PIM Azure Resource assignments
+
 V1.1.0  
 Added a scope parameter if you want to manage roles at other scope than a subscription
 
