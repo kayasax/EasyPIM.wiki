@@ -1,1 +1,21 @@
-a
+### Description:
+List active assignement defined at the provided scope or bellow
+
+### Samples:
+:large_blue_diamond: List eligible assignement at the subscription scope. 
+```pwsh
+Get-PIMAzureResourceEligibleAssignment -tenantID $tid -subscriptionID -subscription $subscription
+```
+
+### Parameters:
+|Parameter|description|
+|---|---|
+|`$TenantID`| Entra ID TenantID|
+|`$SubscriptionId`| Subscription ID|
+|`$SubscriptionId`| If you want to manage the role at other scope than subscription|
+|`$summary`| get the most usefull info only|
+|`$atBellowScope`| list assignement defined at lower scope only|   
+
+
+
+    
