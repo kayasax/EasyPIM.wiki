@@ -6,9 +6,8 @@
 [Import‐PIMAzureResourcePolicy](https://github.com/kayasax/EasyPIM/wiki/Import%E2%80%90PIMAzureResourcePolicy)  
 [Set‐PIMAzureResourcePolicy](https://github.com/kayasax/EasyPIM/wiki/Set%E2%80%90PIMAzureResourcePolicy)
 # Assignment cmdlet
-Get-PIMAzureResourceActiveAssignment  
+[Get-PIMAzureResourceActiveAssignment](https://github.com/kayasax/EasyPIM/wiki/Get%E2%80%90PIMAzureResourceActiveAssignment)  
 Get-PIMAzureResourceEligibleAssignment  
-New-PIMAzureResourceActiveAssignment  
 New-PIMAzureResourceEligibleAssignment  
 Remove-PIMAzureResourceActiveAssignment  
 Remove-PIMAzureResourceEligibleAssignment  
