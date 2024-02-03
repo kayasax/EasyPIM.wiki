@@ -2,9 +2,10 @@
 List active assignement defined at the provided scope or bellow
 
 ### Samples:
-:large_blue_diamond: Export contributor and webmaster role settings at a subscription scope to a CSV file  
+:large_blue_diamond: List active assignement at the subscription scope. 
 ```pwsh
-Export-PIMAzureResourcePolicy -TenantID <tenantID> -SubscriptionId <subscriptionID> -rolename "webmaster","contributor" -export -exportFilename .\EXPORTS\roles.csv
+Get-PIMAzureResourceActiveAssignment -tenantID $tid -subscriptionID -subscription $subscription
+.\EXPORTS\roles.csv
 ```
 
 ### Parameters:
