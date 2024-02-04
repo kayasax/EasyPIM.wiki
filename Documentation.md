@@ -9,7 +9,7 @@
 [Get-PIMAzureResourceActiveAssignment](https://github.com/kayasax/EasyPIM/wiki/Get%E2%80%90PIMAzureResourceActiveAssignment)  
 [Get-PIMAzureResourceEligibleAssignment](https://github.com/kayasax/EasyPIM/wiki/Get%E2%80%90PIMAzureResourceEligibleAssignment)  
 [New-PIMAzureResourceActiveAssignment](https://github.com/kayasax/EasyPIM/wiki/New%E2%80%90PIMAzureResourceActiveAssignment)    
-New-PIMAzureResourceEligibleAssignment  
+[New-PIMAzureResourceEligibleAssignment](https://github.com/kayasax/EasyPIM/wiki/New%E2%80%90PIMAzureResourceEligibleAssigment)  
 Remove-PIMAzureResourceActiveAssignment  
 Remove-PIMAzureResourceEligibleAssignment  
 
