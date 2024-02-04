@@ -3,14 +3,14 @@ Create an eligible assignement at the provided scope
 Eligible assignment require users to activate their role. [https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-resource-roles-assign-roles](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-resource-roles-assign-roles)
 
 ### Samples:
-:large_blue_diamond: Create an eligible assignment for the principal id 3604fe63-cb67-4b60-99c9-707d46ab9092 and Acrpush role, starting at a specific date with default duration.  
+:large_blue_diamond: Create an eligible assignment for the Acrpush role, starting at a specific date with a 24h duration.  
 ```pwsh
-New-PIMAzureResourceEligibleAssigment -tenantID $tenantID -subscriptionID $subscriptionId -rolename "AcrPush" -principalID 3604fe63-cb67-4b60-99c9-707d46ab9092  -startDateTime "2/2/2024 18:20"
+New-PIMAzureResourceEligibleAssigment -tenantID $tenantID -subscriptionID $subscriptionId -rolename "AcrPush" -principalID 3604fe63-cb67-4b60-99c9-707d46ab9092  -startDateTime "2/2/2024 18:20" -duration "PT24H"
 ```
 
-:large_blue_diamond: Create an eligible assignement for the role webmaster  
+:large_blue_diamond: Create a permanent eligible assignement for the role webmaster  
 ```pwsh
-New-PIMAzureResourceActiveAssigment -tenantID $tenantID -subscriptionID $subscriptionId -rolename "webmaster" -principalID 3604fe63-cb67-4b60-99c9-707d46ab9092 -justification 'New permanent admin' -permanent
+New-PIMAzureResourceEligibleAssigment -tenantID $tenantID -subscriptionID $subscriptionId -rolename "webmaster" -principalID 3604fe63-cb67-4b60-99c9-707d46ab9092 -justification 'New permanent admin' -permanent
 ```
 
 ### Parameters:
