@@ -11,5 +11,5 @@
 [New-PIMAzureResourceActiveAssignment](https://github.com/kayasax/EasyPIM/wiki/New%E2%80%90PIMAzureResourceActiveAssignment)    
 [New-PIMAzureResourceEligibleAssignment](https://github.com/kayasax/EasyPIM/wiki/New%E2%80%90PIMAzureResourceEligibleAssigment)  
 [Remove-PIMAzureResourceActiveAssignment](https://github.com/kayasax/EasyPIM/wiki/Remove%E2%80%90PIMAzureResourceActiveAssignment)  
-Remove-PIMAzureResourceEligibleAssignment  
+[Remove-PIMAzureResourceEligibleAssignment](https://github.com/kayasax/EasyPIM/wiki/Remove%E2%80%90PIMAzureResourceEligibleAssignment)  
 
