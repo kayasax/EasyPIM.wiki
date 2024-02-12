@@ -1,3 +1,6 @@
+V1.2.1  
+minor fix
+
 V1.2.0  
 Added cmdlets to manage PIM Azure Resource assignments
 
