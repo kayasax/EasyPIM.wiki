@@ -1,7 +1,7 @@
 V1.2.2  
-Fix: some value was initialized
-Fix: PS5 compatibility (get-date -asUTC no supported) thanks to [limjianan](https://github.com/limjianan)
-Fix: for disallowing permanent active assignment 
+Fix: some value was initialized  
+Fix: PS5 compatibility (get-date -asUTC no supported) thanks to [limjianan](https://github.com/limjianan)  
+Fix: for disallowing permanent active assignment  
 
 V1.2.1  
 minor fix
