@@ -1,11 +1,11 @@
-# Policy (role settings) cmdlets  
+# Azure Resource Policy (role settings) cmdlets  
 [Backup-PIMAzureResourcePolicy](https://github.com/kayasax/EasyPIM/wiki/Backup%E2%80%90PIMAzureResourcePolicy)  
 [Copy‐PIMAzureResourcePolicy](https://github.com/kayasax/EasyPIM/wiki/Copy%E2%80%90PIMAzureResourcePolicy)  
 [Export-PIMAzureResourcePolicy](https://github.com/kayasax/EasyPIM/wiki/Export%E2%80%90PIMAzureResourcePolicy)  
 [Get-PIMAzureResourcePolicy](https://github.com/kayasax/EasyPIM/wiki/Get%E2%80%90PIMAzureResourcePolicy)  
 [Import‐PIMAzureResourcePolicy](https://github.com/kayasax/EasyPIM/wiki/Import%E2%80%90PIMAzureResourcePolicy)  
 [Set‐PIMAzureResourcePolicy](https://github.com/kayasax/EasyPIM/wiki/Set%E2%80%90PIMAzureResourcePolicy)
-# Assignment cmdlet
+# Azure Resource Assignment cmdlets
 [Get-PIMAzureResourceActiveAssignment](https://github.com/kayasax/EasyPIM/wiki/Get%E2%80%90PIMAzureResourceActiveAssignment)  
 [Get-PIMAzureResourceEligibleAssignment](https://github.com/kayasax/EasyPIM/wiki/Get%E2%80%90PIMAzureResourceEligibleAssignment)  
 [New-PIMAzureResourceActiveAssignment](https://github.com/kayasax/EasyPIM/wiki/New%E2%80%90PIMAzureResourceActiveAssignment)    
@@ -13,3 +13,10 @@
 [Remove-PIMAzureResourceActiveAssignment](https://github.com/kayasax/EasyPIM/wiki/Remove%E2%80%90PIMAzureResourceActiveAssignment)  
 [Remove-PIMAzureResourceEligibleAssignment](https://github.com/kayasax/EasyPIM/wiki/Remove%E2%80%90PIMAzureResourceEligibleAssignment)  
 
+# Entra Role Policy (role settings) cmdlets
+[Backup-PIMEntraRolePolicy]  
+Copy-PIMEntraRolePolicy  
+Export-PIMEntraRolePolicy  
+Get-PIMEntraRolePolicy  
+Import-PIMEntraRolePolicy  
+Set-PIMEntraRolePolicy
