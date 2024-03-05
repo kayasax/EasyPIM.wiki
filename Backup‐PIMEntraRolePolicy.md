@@ -1,0 +1,2 @@
+Export PIM settings of all roles  to a csv file.  
+Use the `path` parameter to specify the csv file, if not specified default filename will be `%appdata%\powershell\EasyPIM\Exports\BACKUP_EntraRole_<date>.csv`
