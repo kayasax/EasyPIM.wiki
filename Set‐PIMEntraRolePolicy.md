@@ -8,7 +8,7 @@ Configure PIM policy (rules) of `$rolename`
 ```
 🔷 Require activation approval and set John as an approver
 ```pwsh
-        PS> Set-PIMEntraRolePolicy -TenantID $tenantID -SubscriptionId $subscriptionID -rolename "contributor" -Approvers @(@{"Id"="00b34bb3-8a6b-45ce-a7bb-c7f7fb400507";"Name"="John";"Type"="user"}) -ApprovalRequired $true
+PS> Set-PIMEntraRolePolicy -TenantID $tenantID -SubscriptionId $subscriptionID -rolename "contributor" -Approvers @(@{"Id"="00b34bb3-8a6b-45ce-a7bb-c7f7fb400507";"Name"="John";"Type"="user"}) -ApprovalRequired $true
 ```
 
 ### Parameters:
