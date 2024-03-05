@@ -6,6 +6,7 @@
 [Import‐PIMAzureResourcePolicy](https://github.com/kayasax/EasyPIM/wiki/Import%E2%80%90PIMAzureResourcePolicy)  
 [Set‐PIMAzureResourcePolicy](https://github.com/kayasax/EasyPIM/wiki/Set%E2%80%90PIMAzureResourcePolicy)
 # Azure Resource Assignment cmdlets
+These cmdlets are separate in two categories: one for *eligible* (user needs to activate their role), and another for *active* assignments  
 [Get-PIMAzureResourceActiveAssignment](https://github.com/kayasax/EasyPIM/wiki/Get%E2%80%90PIMAzureResourceActiveAssignment)  
 [Get-PIMAzureResourceEligibleAssignment](https://github.com/kayasax/EasyPIM/wiki/Get%E2%80%90PIMAzureResourceEligibleAssignment)  
 [New-PIMAzureResourceActiveAssignment](https://github.com/kayasax/EasyPIM/wiki/New%E2%80%90PIMAzureResourceActiveAssignment)    
