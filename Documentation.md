@@ -14,7 +14,7 @@
 [Remove-PIMAzureResourceEligibleAssignment](https://github.com/kayasax/EasyPIM/wiki/Remove%E2%80%90PIMAzureResourceEligibleAssignment)  
 
 # Entra Role Policy (role settings) cmdlets
-[Backup-PIMEntraRolePolicy]  
+[Backup-PIMEntraRolePolicy](https://github.com/kayasax/EasyPIM/wiki/Backup%E2%80%90PIMEntraRolePolicy)  
 Copy-PIMEntraRolePolicy  
 Export-PIMEntraRolePolicy  
 Get-PIMEntraRolePolicy  
