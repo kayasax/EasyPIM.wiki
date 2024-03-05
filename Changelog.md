@@ -1,3 +1,7 @@
+V1.3
+New cmdlets for managing Entra Role settings:
+Backup-PIMEntraRolePolicy, Copy-PIMEntraRolePolicy, Export-PIMEntraRolePolicy, Get-PIMEntraRolePolicy, Import-PIMEntraRolePolicy, Set-PIMEntraRolePolicy
+
 V1.2.3  
 Fix: new assignment was failing when using the scope parameter
 
