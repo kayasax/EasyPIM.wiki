@@ -17,7 +17,7 @@ These cmdlets are separate in two categories: one for *eligible* (user needs to 
 # Entra Role Policy (role settings) cmdlets
 [Backup-PIMEntraRolePolicy](https://github.com/kayasax/EasyPIM/wiki/Backup%E2%80%90PIMEntraRolePolicy)  
 [Copy-PIMEntraRolePolicy](https://github.com/kayasax/EasyPIM/wiki/Copy%E2%80%90PIMEntraRolePolicy)  
-Export-PIMEntraRolePolicy  
+[Export-PIMEntraRolePolicy](https://github.com/kayasax/EasyPIM/wiki/Export%E2%80%90PIMEntraRolePolicy)  
 Get-PIMEntraRolePolicy  
 Import-PIMEntraRolePolicy  
 Set-PIMEntraRolePolicy
