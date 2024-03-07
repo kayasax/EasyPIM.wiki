@@ -21,3 +21,11 @@ These cmdlets are separate in two categories: one for *eligible* (user needs to 
 [Get-PIMEntraRolePolicy](https://github.com/kayasax/EasyPIM/wiki/Get%E2%80%90PIMEntraRolePolicy)  
 [Import-PIMEntraRolePolicy](https://github.com/kayasax/EasyPIM/wiki/Import%E2%80%90PIMEntraRolePolicy)  
 [Set-PIMEntraRolePolicy](https://github.com/kayasax/EasyPIM/wiki/Set%E2%80%90PIMEntraRolePolicy)  
+
+# Entra Role Assignment cmdlets
+Get-PIMEntraRoleActiveAssignment
+Get-PIMEntraRoleEligibleAssignment
+New-PIMEntraRoleActiveAssignment
+New-PIMEntraRoleEligibleAssignment
+Remove-PIMEntraRoleActiveAssignment
+Remove-PIMEntraRoleEligibleAssignment
