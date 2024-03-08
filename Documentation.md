@@ -29,3 +29,15 @@ New-PIMEntraRoleActiveAssignment
 New-PIMEntraRoleEligibleAssignment
 Remove-PIMEntraRoleActiveAssignment
 Remove-PIMEntraRoleEligibleAssignment
+
+# Group policy cmdlets
+Get-PIMGroupPolicy  
+Set-PIMGroupPolicy  
+
+#Group assignment cmdlets
+Get-PIMGroupActiveAssignment  
+Get-PIMGroupEligibleAssignment  
+New-PIMGroupActiveAssignment  
+New-PIMGroupEligibleAssignment  
+Remove-PIMGroupActiveAssignment  
+Remove-PIMGroupEligibleAssignment  
