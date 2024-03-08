@@ -34,7 +34,7 @@ Remove-PIMEntraRoleEligibleAssignment
 Get-PIMGroupPolicy  
 Set-PIMGroupPolicy  
 
-#Group assignment cmdlets
+# Group assignment cmdlets
 Get-PIMGroupActiveAssignment  
 Get-PIMGroupEligibleAssignment  
 New-PIMGroupActiveAssignment  
