@@ -31,8 +31,8 @@ These cmdlets are separate in two categories: one for *eligible* (user needs to 
 [Remove-PIMEntraRoleEligibleAssignment](https://github.com/kayasax/EasyPIM/wiki/Remove%E2%80%90PIMEntraRoleEligibleAssignment)  
 
 # Group policy cmdlets
-Get-PIMGroupPolicy  
-Set-PIMGroupPolicy  
+[Get-PIMGroupPolicy](https://github.com/kayasax/EasyPIM/wiki/Get%E2%80%90PIMGroupPolicy)  
+[Set-PIMGroupPolicy]()  
 
 # Group assignment cmdlets
 Get-PIMGroupActiveAssignment  
