@@ -32,7 +32,7 @@ These cmdlets are separate in two categories: one for *eligible* (user needs to 
 
 # Group policy cmdlets
 [Get-PIMGroupPolicy](https://github.com/kayasax/EasyPIM/wiki/Get%E2%80%90PIMGroupPolicy)  
-[Set-PIMGroupPolicy]()  
+[Set-PIMGroupPolicy](https://github.com/kayasax/EasyPIM/wiki/Set%E2%80%90PIMGroupPolicy)  
 
 # Group assignment cmdlets
 Get-PIMGroupActiveAssignment  
