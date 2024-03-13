@@ -36,7 +36,7 @@ These cmdlets are separate in two categories: one for *eligible* (user needs to 
 
 # Group assignment cmdlets
 [Get-PIMGroupActiveAssignment](https://github.com/kayasax/EasyPIM/wiki/Get%E2%80%90PIMGroupActiveAssignment)  
-Get-PIMGroupEligibleAssignment  
+[Get-PIMGroupEligibleAssignment](https://github.com/kayasax/EasyPIM/wiki/Get%E2%80%90PIMGroupEligibleAssignment)  
 New-PIMGroupActiveAssignment  
 New-PIMGroupEligibleAssignment  
 Remove-PIMGroupActiveAssignment  
