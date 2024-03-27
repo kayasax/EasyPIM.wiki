@@ -1,3 +1,19 @@
+V1.5.5  
+Fix issue with powershell 5 get-PIMGroupPolicy was failing
+
+V1.5.4  
+- approvers type is no more case sensitive
+- due to a bug with role*Schedules API, we will use role*ScheduleInstances instead. The downside is that we wont be able to see assignments with a future start date.
+
+V1.5.1 & 1.5.2 & 1.5.3  
+Minor fixes
+
+V1.5  
+Added support for PIM Groups (policy + assignment)
+
+V1.4 
+New cmdlets for managing Entra Role assignments
+
 V1.3
 New cmdlets for managing Entra Role settings:
 Backup-PIMEntraRolePolicy, Copy-PIMEntraRolePolicy, Export-PIMEntraRolePolicy, Get-PIMEntraRolePolicy, Import-PIMEntraRolePolicy, Set-PIMEntraRolePolicy
