@@ -1,5 +1,8 @@
+V1.5.6  
+Fix missing Graph permissions for groups
+
 V1.5.5  
-Fix issue with powershell 5 get-PIMGroupPolicy was failing
+Fix issue with PowerShell 5 get-PIMGroupPolicy was failing
 
 V1.5.4  
 - approvers type is no more case sensitive
