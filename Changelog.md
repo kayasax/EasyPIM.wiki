@@ -1,3 +1,6 @@
+V1.5.7  
+Fix exception cannot be catched
+
 V1.5.6  
 Fix missing Graph permissions for groups
 
