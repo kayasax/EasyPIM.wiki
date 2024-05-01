@@ -1,3 +1,6 @@
+V1.5.8  
+Added a new version checker
+
 V1.5.7  
 Fix exception cannot be catched
 
