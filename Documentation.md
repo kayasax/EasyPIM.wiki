@@ -39,5 +39,5 @@ These cmdlets are separate in two categories: one for *eligible* (user needs to 
 [Get-PIMGroupEligibleAssignment](https://github.com/kayasax/EasyPIM/wiki/Get%E2%80%90PIMGroupEligibleAssignment)  
 [New-PIMGroupActiveAssignment](https://github.com/kayasax/EasyPIM/wiki/New%E2%80%90PIMGroupActiveAssignment)  
 [New-PIMGroupEligibleAssignment](https://github.com/kayasax/EasyPIM/wiki/New%E2%80%90PIMGroupEligibleAssignment)  
-Remove-PIMGroupActiveAssignment  
-Remove-PIMGroupEligibleAssignment  
+[Remove-PIMGroupActiveAssignment](https://github.com/kayasax/EasyPIM/wiki/Remove-PIMGroupActiveAssignment)  
+[Remove-PIMGroupEligibleAssignment](https://github.com/kayasax/EasyPIM/wiki/Remove-PIMGroupEligibleAssignment)  
