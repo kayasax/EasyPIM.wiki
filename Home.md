@@ -5,5 +5,5 @@
 
 ## Contributors
 Thank you  
-[limjianan](https://github.com/limjianan) for spotting errors and proposing PS5 compatibility fix.
+[limjianan](https://github.com/limjianan) for spotting errors and proposing PS5 compatibility fix.  
 [patrick-de-kruijf](https://github.com/patrick-de-kruijf) for fixing parameter name in New-PIMGroupEligibleAssignment.ps1
