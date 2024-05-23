@@ -1,6 +1,12 @@
 V1.6  
 Added Show-PIMReport cmdlet to provide visual infomation about PIM activities based on the audit logs
 
+V1.5.8  
+Added a new version checker
+
+V1.5.7  
+Fix exception cannot be catched
+
 V1.5.6  
 Fix missing Graph permissions for groups
 
