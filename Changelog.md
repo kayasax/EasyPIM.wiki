@@ -1,3 +1,6 @@
+V1.6.1  
+Added missing graph scopes for Show-PIMReport cmdlet
+
 V1.6  
 Added Show-PIMReport cmdlet to provide visual infomation about PIM activities based on the audit logs
 
