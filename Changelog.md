@@ -1,11 +1,14 @@
+V1.6.2  
+Improve error handling when trying to configure an inexistant role name
+
 V1.6.1  
-Added missing graph scopes for Show-PIMReport cmdlet
+Add missing graph scopes for Show-PIMReport cmdlet
 
 V1.6  
-Added Show-PIMReport cmdlet to provide visual infomation about PIM activities based on the audit logs
+Add Show-PIMReport cmdlet to provide visual infomation about PIM activities based on the audit logs
 
 V1.5.8  
-Added a new version checker
+Add a new version checker
 
 V1.5.7  
 Fix exception cannot be catched
