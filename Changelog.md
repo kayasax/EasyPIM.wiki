@@ -1,3 +1,6 @@
+V1.6.3  
+Add support for authentication context and active assignment requirement
+
 V1.6.2  
 Improve error handling when trying to configure an inexistant role name
 
