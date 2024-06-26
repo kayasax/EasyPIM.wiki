@@ -1,3 +1,6 @@
+V1.6.4  
+Fix issue #54 where authentication context claim cannot be retrieved
+
 V1.6.3  
 Add support for authentication context and active assignment requirement
 
