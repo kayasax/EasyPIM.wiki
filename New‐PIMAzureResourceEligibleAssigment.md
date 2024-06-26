@@ -5,12 +5,12 @@ Eligible assignment require users to activate their role. [https://learn.microso
 ### Samples:
 :large_blue_diamond: Create an eligible assignment for the Acrpush role, starting at a specific date with a 24h duration.  
 ```pwsh
-New-PIMAzureResourceEligibleAssigment -tenantID $tenantID -subscriptionID $subscriptionId -rolename "AcrPush" -principalID 3604fe63-cb67-4b60-99c9-707d46ab9092  -startDateTime "2/2/2024 18:20" -duration "PT24H"
+New-PIMAzureResourceEligibleAssignment -tenantID $tenantID -subscriptionID $subscriptionId -rolename "AcrPush" -principalID 3604fe63-cb67-4b60-99c9-707d46ab9092  -startDateTime "2/2/2024 18:20" -duration "PT24H"
 ```
 
 :large_blue_diamond: Create a permanent eligible assignement for the role webmaster  
 ```pwsh
-New-PIMAzureResourceEligibleAssigment -tenantID $tenantID -subscriptionID $subscriptionId -rolename "webmaster" -principalID 3604fe63-cb67-4b60-99c9-707d46ab9092 -justification 'New permanent admin' -permanent
+New-PIMAzureResourceEligibleAssignment -tenantID $tenantID -subscriptionID $subscriptionId -rolename "webmaster" -principalID 3604fe63-cb67-4b60-99c9-707d46ab9092 -justification 'New permanent admin' -permanent
 ```
 
 ### Parameters:
