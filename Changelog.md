@@ -1,3 +1,6 @@
+V1.6.5  
+Fix issue with removal of eligible azure resource assignement with a future StartDateTime
+
 V1.6.4  
 Fix issue #54 where authentication context claim cannot be retrieved
 
