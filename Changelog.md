@@ -1,3 +1,6 @@
+V1.6.6  
+Fix issue with PowerShell 5 and Get-PIMGroupPolicy
+
 V1.6.5  
 Fix issue with removal of eligible azure resource assignement with a future StartDateTime
 
