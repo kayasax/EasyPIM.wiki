@@ -1,3 +1,7 @@
+V1.6.7  
+Fix issue with PowerShell 5 and Get-PIMEntraRolePolicy
+Using Invoke-AZRestMethod for ARM calls 
+
 V1.6.6  
 Fix issue with PowerShell 5 and Get-PIMGroupPolicy
 
