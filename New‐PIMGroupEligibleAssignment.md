@@ -4,7 +4,8 @@ Create an eligible assignement for the principal id $principalID and group $grou
 ### Samples:
 :large_blue_diamond: Create an eligible assignment for the membership role of the group $gID and principal $userID starting now and using a duration of 7 days
 ```pwsh
-    PS> New-PIMGroupeligibleAssignment -tenantID $tenantID -groupID $gID -principalID $userID -type member -duration "P7D"```
+    PS> New-PIMGroupeligibleAssignment -tenantID $tenantID -groupID $gID -principalID $userID -type member -duration "P7D"
+```
 
 :large_blue_diamond: Create a permanent eligible assignement for the ownership role of the group $gID and principal $userID starting now
 ```pwsh
