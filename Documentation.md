@@ -41,3 +41,12 @@ These cmdlets are separate in two categories: one for *eligible* (user needs to 
 [New-PIMGroupEligibleAssignment](https://github.com/kayasax/EasyPIM/wiki/New%E2%80%90PIMGroupEligibleAssignment)  
 [Remove-PIMGroupActiveAssignment](https://github.com/kayasax/EasyPIM/wiki/Remove-PIMGroupActiveAssignment)  
 [Remove-PIMGroupEligibleAssignment](https://github.com/kayasax/EasyPIM/wiki/Remove-PIMGroupEligibleAssignment)  
+
+# Approval management
+[Get-PIMEntraRolePendingApproval](https://github.com/kayasax/EasyPIM/wiki/Get%E2%80%90PIMEntraRolePendingApproval)  
+[Approve-PIMEntraRolePendingApproval](https://github.com/kayasax/EasyPIM/wiki/Approve%E2%80%90PIMEntraRolePendingApproval)  
+[Deny-PIMEntraRolePendingApproval](https://github.com/kayasax/EasyPIM/wiki/Deny%E2%80%90PIMEntraRolePendingApproval)
+
+[Get-PIMAzureResourcePendingApproval](https://github.com/kayasax/EasyPIM/wiki/Get%E2%80%90PIMAzureResourcePendingApproval)  
+[Approve-PIMAzureResourcePendingApproval](https://github.com/kayasax/EasyPIM/wiki/Approve%E2%80%90PIMAzureResourcePendingApproval)    
+[Deny-PIMAzureResourcePendingApproval](https://github.com/kayasax/EasyPIM/wiki/Deny%E2%80%90PIMAzureResourcePendingApproval)  
