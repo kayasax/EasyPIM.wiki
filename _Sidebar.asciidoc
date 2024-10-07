@@ -2,7 +2,7 @@
 .Entra Role
 [%collapsible]
 ====
-. https://github.com/kayasax/EasyPIM/wiki/Documentation#entra-role-policy-role-settings-cmdlets:[Policy]
+. https://github.com/kayasax/EasyPIM/wiki/Documentation#entra-role-policy-role-settings-cmdlets[Policy]
 . https://github.com/kayasax/EasyPIM/wiki/Documentation#entra-role-assignment-cmdlets[Assignment]
 . link:./subitem2[Approval]
 ====
