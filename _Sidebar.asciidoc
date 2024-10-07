@@ -9,7 +9,7 @@
 .Azure Resource Role
 [%collapsible]
 ====
-. link:./subitem3[Policy]
+. https://github.com/kayasax/EasyPIM/wiki/Documentation#azure-resource-policy-role-settings-cmdlets[Policy]
 . link:./subitem4[Assignment]
 . link:./subitem4[Approval]
 ====
