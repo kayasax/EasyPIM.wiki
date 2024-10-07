@@ -5,6 +5,7 @@
 [Get-PIMAzureResourcePolicy](https://github.com/kayasax/EasyPIM/wiki/Get%E2%80%90PIMAzureResourcePolicy)  
 [Import‐PIMAzureResourcePolicy](https://github.com/kayasax/EasyPIM/wiki/Import%E2%80%90PIMAzureResourcePolicy)  
 [Set‐PIMAzureResourcePolicy](https://github.com/kayasax/EasyPIM/wiki/Set%E2%80%90PIMAzureResourcePolicy)
+
 # Azure Resource Assignment cmdlets
 These cmdlets are separate in two categories: one for *eligible* (user needs to activate their role), and another for *active* assignments  
 [Get-PIMAzureResourceActiveAssignment](https://github.com/kayasax/EasyPIM/wiki/Get%E2%80%90PIMAzureResourceActiveAssignment)  
@@ -13,6 +14,11 @@ These cmdlets are separate in two categories: one for *eligible* (user needs to 
 [New-PIMAzureResourceEligibleAssignment](https://github.com/kayasax/EasyPIM/wiki/New%E2%80%90PIMAzureResourceEligibleAssigment)  
 [Remove-PIMAzureResourceActiveAssignment](https://github.com/kayasax/EasyPIM/wiki/Remove%E2%80%90PIMAzureResourceActiveAssignment)  
 [Remove-PIMAzureResourceEligibleAssignment](https://github.com/kayasax/EasyPIM/wiki/Remove%E2%80%90PIMAzureResourceEligibleAssignment)  
+
+# Azure Resource Approval cmdlets
+[Get-PIMAzureResourcePendingApproval](https://github.com/kayasax/EasyPIM/wiki/Get%E2%80%90PIMAzureResourcePendingApproval)  
+[Approve-PIMAzureResourcePendingApproval](https://github.com/kayasax/EasyPIM/wiki/Approve%E2%80%90PIMAzureResourcePendingApproval)    
+[Deny-PIMAzureResourcePendingApproval](https://github.com/kayasax/EasyPIM/wiki/Deny%E2%80%90PIMAzureResourcePendingApproval)  
 
 # Entra Role Policy (role settings) cmdlets
 [Backup-PIMEntraRolePolicy](https://github.com/kayasax/EasyPIM/wiki/Backup%E2%80%90PIMEntraRolePolicy)  
@@ -47,9 +53,3 @@ These cmdlets are separate in two categories: one for *eligible* (user needs to 
 [Remove-PIMGroupActiveAssignment](https://github.com/kayasax/EasyPIM/wiki/Remove-PIMGroupActiveAssignment)  
 [Remove-PIMGroupEligibleAssignment](https://github.com/kayasax/EasyPIM/wiki/Remove-PIMGroupEligibleAssignment)  
 
-# Approval management
-
-
-[Get-PIMAzureResourcePendingApproval](https://github.com/kayasax/EasyPIM/wiki/Get%E2%80%90PIMAzureResourcePendingApproval)  
-[Approve-PIMAzureResourcePendingApproval](https://github.com/kayasax/EasyPIM/wiki/Approve%E2%80%90PIMAzureResourcePendingApproval)    
-[Deny-PIMAzureResourcePendingApproval](https://github.com/kayasax/EasyPIM/wiki/Deny%E2%80%90PIMAzureResourcePendingApproval)  
