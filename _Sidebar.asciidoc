@@ -16,7 +16,7 @@
 .Group
 [%collapsible]
 ====
-. link:./subitem3[Policy]
+. https://github.com/kayasax/EasyPIM/wiki/Documentation#group-policy-cmdlets[Policy]
 . link:./subitem4[Assignment]
 . link:./subitem4[Approval]
 ====
