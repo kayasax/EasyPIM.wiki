@@ -1,0 +1,21 @@
+.Entra Role
+[%collapsible]
+====
+. link:./subitem1[Policy]
+. link:./subitem2[Assignment]
+. link:./subitem2[Approval]
+====
+.Azure Resource Role
+[%collapsible]
+====
+. link:./subitem3[Policy]
+. link:./subitem4[Assignment]
+. link:./subitem4[Approval]
+====
+.Group
+[%collapsible]
+====
+. link:./subitem3[Policy]
+. link:./subitem4[Assignment]
+. link:./subitem4[Approval]
+====
