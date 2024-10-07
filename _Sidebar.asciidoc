@@ -11,7 +11,7 @@
 ====
 . https://github.com/kayasax/EasyPIM/wiki/Documentation#azure-resource-policy-role-settings-cmdlets[Policy]
 . https://github.com/kayasax/EasyPIM/wiki/Documentation#azure-resource-assignment-cmdlets[Assignment]
-. link:./subitem4[Approval]
+. https://github.com/kayasax/EasyPIM/wiki/Documentation#azure-resource-approval-cmdlets[Approval]
 ====
 .Group
 [%collapsible]
