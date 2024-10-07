@@ -53,3 +53,7 @@ These cmdlets are separate in two categories: one for *eligible* (user needs to 
 [Remove-PIMGroupActiveAssignment](https://github.com/kayasax/EasyPIM/wiki/Remove-PIMGroupActiveAssignment)  
 [Remove-PIMGroupEligibleAssignment](https://github.com/kayasax/EasyPIM/wiki/Remove-PIMGroupEligibleAssignment)  
 
+# Group Approval cmdlets
+[Get-PIMGroupPendingApproval](https://github.com/kayasax/EasyPIM/wiki/Get%E2%80%90PIMEntraRolePendingApproval)  
+[Approve-PIMGroupPendingApproval](https://github.com/kayasax/EasyPIM/wiki/Approve%E2%80%90PIMEntraRolePendingApproval)  
+[Deny-PIMGroupPendingApproval](https://github.com/kayasax/EasyPIM/wiki/Deny%E2%80%90PIMEntraRolePendingApproval)
