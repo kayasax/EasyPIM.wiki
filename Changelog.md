@@ -1,5 +1,8 @@
+V1.7.1  
+Adding cmdlets to manage Group approvals
+
 V1.7  
-Adding cmdlets to manage approvals
+Adding cmdlets to manage Entra and Azure approvals
 
 V1.6.7  
 Fix issue with PowerShell 5 and Get-PIMEntraRolePolicy
