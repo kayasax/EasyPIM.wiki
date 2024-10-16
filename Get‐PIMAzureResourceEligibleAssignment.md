@@ -1,5 +1,5 @@
 ### Description:
-List active assignement defined at the provided scope or bellow
+List eligibe assignement defined at the provided scope or bellow
 
 ### Samples:
 :large_blue_diamond: List eligible assignement at the subscription scope. 
