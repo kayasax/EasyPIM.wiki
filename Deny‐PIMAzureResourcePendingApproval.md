@@ -1,7 +1,7 @@
 ### Description:
 Deny an Azure Resource Role pending approval
 ### Samples:
-:large_blue_diamond: Approve all pending requests. 
+:large_blue_diamond: DEny all pending requests. 
 ```pwsh
 Get-PIMAzureResourcePendingApproval -tenantID $env:TenantID `
    |where-object { $_.principalDisplayname -eq "user1" }`
