@@ -18,5 +18,5 @@
 ====
 . https://github.com/kayasax/EasyPIM/wiki/Documentation#group-policy-cmdlets[Policy]
 . https://github.com/kayasax/EasyPIM/wiki/Documentation#group-assignment-cmdlets[Assignment]
-. link:./subitem4[Approval]
+. https://github.com/kayasax/EasyPIM/wiki/Documentation#group-approval-cmdlets[Approval]
 ====
