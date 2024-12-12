@@ -1,3 +1,6 @@
+V1.7.3  
+Fix set-approval with no approvers provided
+
 V1.7.2  
 Fix ARM calls with Management group as scope
 
