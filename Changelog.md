@@ -1,3 +1,6 @@
+V1.7.2  
+Fix ARM calls with Management group as scope
+
 V1.7.1  
 Adding cmdlets to manage Group approvals
 
