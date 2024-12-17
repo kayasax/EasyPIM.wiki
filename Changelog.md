@@ -1,4 +1,7 @@
 V1.7.3  
+Add cmdlet to copy Azure eligible assignment from one user to another Copy-PIMAzureResourceEligibleAssignment 
+
+V1.7.3  
 Fix set-approval with no approvers provided
 
 V1.7.2  
