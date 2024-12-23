@@ -46,8 +46,8 @@ try {
         if ($null -ne $role) {
         
             New-PimAzureResourceEligibleAssignment `
-                -tenantID "9b08d26c-2c4e-45c8-9313-b700c2ee6e3d"`
-                -subscriptionID "442734fd-2546-4a3b-b4c7-f351bd5ff93a"`
+                -tenantID "<tenantID>"`
+                -subscriptionID "<subscriptionID>"`
                 -principalId "$targetId"`
                 -roleName "$role"`
                 -justification "Created by EasyPIM from Access Package $AccessPackageName ($AccessPackageId)"`
@@ -79,5 +79,18 @@ Go to Access package/ Catalog select the catalog and click Add an extension
 
     b- Add the previously created extension:  
 ![image](https://github.com/user-attachments/assets/13297351-9815-4875-8ad5-e785e5a51075)
+
+
+
+This is it, now you should be good to test the provisioning:  
+
+Go to your access package and create a new assignment. Select a user a fill the requested role names:  
+![image](https://github.com/user-attachments/assets/c6e37b56-df6d-4164-a009-df10015a60c8)
+
+
+The logic app will be triggered then the runbook and you should get your PIM assignment provisioned:  
+![image](https://github.com/user-attachments/assets/c7eb19de-756d-45b4-b512-ffb14b2efe46)  
+![image](https://github.com/user-attachments/assets/11d87249-b4b2-43d5-9f88-0479c04afde4)  
+![image](https://github.com/user-attachments/assets/914cf25c-a12c-49ee-8137-2c42ec1b7d80)
 
 
