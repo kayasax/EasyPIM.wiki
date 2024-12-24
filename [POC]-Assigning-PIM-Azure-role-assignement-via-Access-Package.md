@@ -42,7 +42,7 @@ try {
 
     $rolename.split(',') | ForEach-Object {
         $role = $_
-        " $requestorname ($requestorId is creating new assignment for $targetName ($targetId) in 442734fd-2546-4a3b-b4c7-f351bd5ff93a with role $role"
+        " $requestorname ($requestorId is creating new assignment for $targetName ($targetId) with role $role"
         if ($null -ne $role) {
         
             New-PimAzureResourceEligibleAssignment `
