@@ -1,4 +1,7 @@
-V1.7.3  
+V1.7.5  
+Fix mandatory parameter for PIMGroup cmdlets
+
+V1.7.4  
 Add cmdlet to copy Azure eligible assignment from one user to another Copy-PIMAzureResourceEligibleAssignment 
 
 V1.7.3  
