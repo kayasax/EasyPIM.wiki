@@ -215,15 +215,26 @@ catch {
     throw $_.Exception
 }
 ```
-
-
 </details>
 
 
+* It's now time to test your setup, and if everything is OK schedule the execution of this runbook (schedules are hourly based at the minimum, but you can create more schedules starting a different times if you need more frequent updates).
+
+![image](https://github.com/user-attachments/assets/6b2d6d14-d043-4e55-89ba-043c51958ac8)
+
 ### Challenges and Key Points Learned
 
-First, let's dive into the nitty-gritty of how PIM works behind the scenes. When an admin assigns a role in PIM, a schedule request is created. When the start time of this request arrives, a schedule instance is created, which finally makes the role available to the user. My challenge was to identify the requests created by the runbook so we could modify them as the membership changes. With limited fields available, I got creative and used the justification field for tagging purposes. The assignments created will have a justification like "PIMRunbookForGroup__". Ideally, we should also add a scope, but for the demo, it works at the subscription level only. Another tricky part was detecting if the assignment was removed by other means. I had to query all the assignments for each user and check the status of the latest created one. 🕵️‍♂️🔍
+First, let's dive into the nitty-gritty of how PIM works behind the scenes:  
+When an admin assigns a role in PIM, a schedule request is created. When the start time of this request arrives, a schedule instance is created, which finally makes the role available to the user.  
+My challenge was to identify the requests and instances created by the runbook so we could modify them as the membership changes.  
+With limited fields available, I got creative and used the justification field for tagging purposes:  
+the assignments created will have a justification like "PIMRunbookForGroup_(groupID)_(rolename)".  
+Ideally, we should also add a scope, but for the demo, it works at the subscription level only.  
 
+Another tricky part was detecting if the assignment was removed by other means (for instance another admin remove the assignement from the portal).  
+I had to query all the assignments for each user and this specific role, and check the status of the latest created one. 🕵️‍♂️🔍
+
+### Conclusion
 This approach not only provides a workaround for the PIM limitation but also ensures that our dynamic groups are always up-to-date with the correct PIM assignments. It's like having a personal assistant who never sleeps and always gets the job done! 🤖💼
 
 So, if you're facing the same PIM limitation, give this solution a try. It's a fun experiment that brings a lot of value to your Azure environment. Plus, who doesn't love a bit of automation magic? ✨🔧
