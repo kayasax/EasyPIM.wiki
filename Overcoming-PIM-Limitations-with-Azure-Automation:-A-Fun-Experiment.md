@@ -50,11 +50,175 @@ Sample config.json:
     ]
 }
 ```
-If we need to update the config we can use these simple commands:  
+    If we need to update the config we can use these simple commands:  
 ```
 $secretvalue= Get-Content .\config.json -Raw | ConvertTo-SecureString -AsPlainText -Force
 Set-AzKeyVaultSecret -VaultName "KVPIM" -Name "Config" -SecretValue $secretvalue
 ```
+* Finaly, we will need to create a runbook that will run in our custom environment. Here is the code that I used:
+<details>
+<summary>Click to expand</summary>
+
+```powershell
+[CmdletBinding()]
+param (
+)
+try {
+    "=> Logging in to Azure..."
+    Connect-AzAccount -Identity
+    write-verbose get-azcontext 
+    $subscriptionId = (Get-AzContext).Subscription.Id
+    $tenantId = (Get-AzContext).Tenant.Id
+
+    "=> Import module EasyPIM..."
+    import-module easyPIM
+
+    "=> Get config file from Azure Key Vault"
+    $config = Get-AzKeyVaultSecret -VaultName 'KVPIM' -Name 'config'
+    $conf = $config.SecretValue | ConvertFrom-SecureString -AsPlainText | ConvertFrom-Json
+    "=> Config file loaded"
+
+    # Process each group in the config file
+    $conf.groups | ForEach-Object {
+
+        $groupID = $_.Id
+        $groupName = (get-azadgroup -ObjectId $groupID).DisplayName
+        $type = $_.type
+        if ($type -eq "eligible") {
+            $newcommand = "New-PIMAzureResourceEligibleAssignment"
+            $removecommand = "Remove-PIMAzureResourceEligibleAssignment"
+        }
+        else {
+            $newcommand = "New-PIMAzureResourceActiveAssignment"
+            $removecommand = "Remove-PIMAzureResourceActiveAssignment"
+        }
+        
+        "==> Working on group:  $groupname ( $groupid )"
+        $members = Get-AzADGroupMember -GroupObjectId $groupid
+        "==> Members found in that group : $($members.Count)"
+
+        # Are we working with several roles?
+        $rolenames = $_.rolename
+        $rolenames.split(',') | ForEach-Object {
+            $rolename = $_
+            "====> Role name: $rolename"
+
+            # Get ID of the role $rolename assignable at the provided scope
+            $restUri = "https://management.azure.com//subscriptions/$subscriptionId/providers/Microsoft.Authorization/roleDefinitions?api-version=2022-04-01&`$filter=roleName eq '$rolename'"
+            $response = (Invoke-AzRestMethod -Uri $restUri -method "get").Content | ConvertFrom-Json
+            $roleID = $response.value.id
+            #">> RodeId = $roleID"
+
+            if ( ($roleID -eq "") -or ($null -eq $roleID)) {
+                "Error getting config of $rolename"
+                #continue with other roles
+                return
+            }
+    
+            # For each member of the group, check if there is an existing assignment
+            $members | ForEach-Object {
+                $id = $_.id
+                $displayName = $_.displayName
+                "=====> working on group member $displayName ($id)"
+
+                #1 check if there are existing assignment request created for that role and this member 
+                $r = (invoke-AzRestMethod -uri "https://management.azure.com//subscriptions/$subscriptionId/providers/Microsoft.Authorization/roleEligibilityScheduleRequests?`$select=principalId,action,roleDefinitionId&`$expand=roleDefinition,activatedUsing,principal,targetSchedule&`$filter=roleDefinitionId eq '$roleid' and principalid eq '$id'&api-version=2020-10-01"-Method get).content
+                #$r
+               
+                #filter the result to get only the assignment created by this script based on the justification, to avoid removing assignments created by other means
+                $justif = "PIMRunbookForGroup_" + $groupId + "_" + $rolename
+                $r = $r | convertfrom-json | Select-Object -expand value | Select-Object -expand properties | Where-Object { $_.justification -match "$justif" -and $_.status -eq "provisioned" }  
+                
+                if ($r.Count -eq 0) {
+                    #no existing assignment found
+                    "==========>No existing assignment found, creating a new one"
+                    "==========> Adding $type $rolename role to user $displayname ($id) "
+                    $nc = $newcommand + " -tenantID $tenantId -subscriptionID $subscriptionId -principalID '" + $id + "' -rolename '" + $rolename + "' -justification 'PIMRunbookForGroup_" + $groupID + "_" + "$rolename'"
+                    #"invoking $nc"
+                    Invoke-Expression $nc 
+                 
+                }
+                else {
+                    #existing assignment found
+                    "==========> existing assignment found"
+                    "==========> Need to check if the schedule instance is still valid"
+
+                    #we query the target schedule to check if it's still valid (if we get a response and if the status is provisioned)
+                    #as the request are never deleted, we need to check the latest created one
+                    $targetSchedule = $r | Sort-Object createdon -desc | Select-Object -first 1 | Select-Object -expand targetRoleEligibilityScheduleId
+                    
+                    $targetSchedule = (Invoke-AzRestMethod -Uri "https://management.azure.com/$($targetSchedule)?api-version=2020-10-01" -Method get).content | ConvertFrom-Json
+                    
+                    # if we dont get a response, or if the status is not provisioned, we need to recreate the assignment
+                    if ( $null -eq $targetSchedule -or $targetSchedule.properties.status -ne "provisioned") {
+                        "the schedule is not valid anymore, we need to recreate the assignment"
+                      
+                        "==========> Adding $type $rolename role to user $displayname ($id) "
+                        $nc = $newcommand + " -tenantID $tenantId -subscriptionID $subscriptionId -principalID '" + $id + "' -rolename '" + $rolename + "' -justification 'PIMRunbookForGroup_" + $groupID + "_" + "$rolename'"
+                        #"invoking $nc"
+                        Invoke-Expression $nc
+
+                    }
+                    else {
+                        "==========> The schedule is still valid, nothing to do"
+                    }
+                   
+                }#end of existing assignment found
+                " "
+            }#end of members loop
+
+            #We will also need to find if there are existing assignments for that role and group (using our justification field as identifier), for pincipals that are not in the group anymore, and remove them
+            "==========> Checking existing request for principal not in the group anymore"
+        
+            $existingAssignments = (invoke-AzRestMethod -uri "https://management.azure.com//subscriptions/$subscriptionId/providers/Microsoft.Authorization/roleEligibilityScheduleRequests?`$select=principalId,action,roleDefinitionId&`$expand=roleDefinition,activatedUsing,principal,targetSchedule&`$filter=roleDefinitionId eq '$roleid' &api-version=2020-10-01"-Method get).content
+
+            #"$existingAssignments = $existingAssignments | convertfrom-json | Select-Object -expand value | Select-Object -expand properties | Where-Object { $_.justification -match `"$justif`" -and $_.status -eq `"provisioned`" }  "
+            $existingAssignments = $existingAssignments | convertfrom-json | Select-Object -expand value | Select-Object -expand properties | Where-Object { $_.justification -match "$justif" }  
+            #$existingAssignments
+
+            $changeFound = 0
+            $PrincipalNotInGroup = ($existingAssignments.principalid | Select-Object -Unique) | Where-Object { $_ -notin $members.id } 
+            $PrincipalNotInGroup | ForEach-Object {
+                $userid = $_ ; 
+                $lastAssigment = $existingAssignments | ? { $_.principalid -eq $userid } | Sort-Object createdon -desc | Select-Object -first 1
+                if ($lastAssigment.status -ne "Provisioned") {
+                    "Assignment for userId $userId is not provisioned anymore, nothing to do"
+                }
+                else {
+                    #Check it the target schedule instance is still valid
+                    $targetSchedule = (Invoke-AzRestMethod -Uri "https://management.azure.com/$($lastAssigment.targetRoleEligibilityScheduleId)?api-version=2020-10-01" -Method get).content | ConvertFrom-Json
+                    #$targetSchedule
+                    if (!( $null -eq $targetSchedule -or $targetSchedule.properties.status -ne "provisioned")) {
+                        "the schedule is still provisioned, we need to remove the assignment"
+                        "==========> Removing $type $rolename role to user ID $userId "
+                        $rc = $removecommand + " -tenantID $tenantId -subscriptionID $subscriptionId -principalID '" + $userId + "' -rolename '" + $rolename + "' -justification 'PIMRunbookForGroup_" + $groupID + "_" + "$rolename'"
+                        $changeFound++
+                        "invoking $rc"
+                        Invoke-Expression $rc
+                    }
+                    else {
+                        "the schedule is not valid anymore, nothing to do"
+                    }
+                }
+
+            }
+            If ($changeFound -eq 0) {
+                "==========> No change detected"
+            }
+            "##############################################"
+        }#end of roles loop
+    }#end of groups loop
+    "Okay, we're done here!"
+}
+catch {
+    Write-Error -Message $_.Exception
+    throw $_.Exception
+}
+```
+
+
+</details>
+
 
 ### Challenges and Key Points Learned
 
