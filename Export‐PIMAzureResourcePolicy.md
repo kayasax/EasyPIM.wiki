@@ -12,6 +12,6 @@ Export-PIMAzureResourcePolicy -TenantID <tenantID> -SubscriptionId <subscription
 |---|---|
 |`$TenantID`| Entra ID TenantID|
 |`$SubscriptionId`| Subscription ID|
-|`$SubscriptionId`| If you want to manage the role at other scope than subscription|
+|`$scope`| If you want to manage the role at other scope than subscription|
 |`$rolename`| Name of the role|
 |`$exportFilename`| Path to csv file|   
