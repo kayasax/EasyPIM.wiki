@@ -1,3 +1,6 @@
+V1.7.7
+Add the Copy-PIMEntraRoleEligibleAssignment commandlet
+
 V1.7.6  
 Fix error "code": "RequestCannotBeCancelled", when trying to remove an already provisioned Azure assignement 
                  
