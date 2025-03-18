@@ -12,7 +12,7 @@ Get-PIMAzureResourceEligibleAssignment -tenantID $tid -subscriptionID -subscript
 |---|---|
 |`$TenantID`| Entra ID TenantID|
 |`$SubscriptionId`| Subscription ID|
-|`$SubscriptionId`| If you want to manage the role at other scope than subscription|
+|`$scope`| If you want to manage the role at other scope than subscription|
 |`[switch]$summary`| get the most usefull info only|
 |`[switch]$atBellowScope`| list assignement defined at lower scope only|   
 
