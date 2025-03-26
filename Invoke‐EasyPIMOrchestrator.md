@@ -1,0 +1,261 @@
+# EasyPIM Orchestrator
+
+## Overview
+
+The `Invoke-EasyPIMOrchestrator` function is a comprehensive solution for managing Privileged Identity Management (PIM) assignments across Azure, Entra ID (formerly Azure AD), and Groups. It provides a declarative approach to PIM management, allowing you to define desired state in a configuration file and automatically apply it.
+
+## Purpose and Benefits
+
+- **Centralized Management**: Manage all PIM assignments from a single configuration file
+- **Automated Deployment**: Apply configurations consistently across environments
+- **Declarative Approach**: Define what you want, not how to achieve it
+- **Safety Features**: Protects specified users from accidental removal
+- **Multiple Deployment Modes**: Choose between delta (safer) or initial (complete) cleanup
+
+## Prerequisites
+
+Before using the orchestrator, ensure you have:
+
+1. **Required PowerShell Modules**:
+   - Az.KeyVault
+   - Az.Resources
+   - EasyPIM
+
+2. **Appropriate Permissions**:
+   - Azure: Permissions to manage role assignments
+   - Entra ID: Directory role management permissions
+   - Groups: Group role assignment permissions
+
+3. **Configuration File**: A valid JSON configuration (local file or in Key Vault)
+
+## Configuration File Structure
+
+The configuration file follows a JSON structure with these key sections:
+- AzureRoles: Eligible assignments for Azure RBAC roles
+- AzureRolesActive: Active assignments for Azure RBAC roles
+- EntraIDRoles: Eligible assignments for Entra ID directory roles
+- EntraIDRolesActive: Active assignments for Entra ID directory roles
+- GroupRoles: Eligible assignments for Group roles
+- GroupRolesActive: Active assignments for Group roles
+- ProtectedUsers: Users that will never be removed in any mode
+
+### Configuration sample: 
+```json
+{
+  "AzureRoles": [
+    {
+      "PrincipalId": "00000000-0000-0000-0000-000000000001",
+      "Role": "Reader",
+      "Scope": "/subscriptions/12345678-1234-1234-1234-123456789012"
+    }
+  ],
+  "AzureRolesActive": [
+    {
+      "PrincipalId": "00000000-0000-0000-0000-000000000002",
+      "Role": "Contributor",
+      "Scope": "/subscriptions/12345678-1234-1234-1234-123456789012",
+      "Duration": "PT8H"
+    }
+  ],
+  "EntraIDRoles": [
+    {
+      "PrincipalId": "00000000-0000-0000-0000-000000000003",
+      "Rolename": "Global Administrator"
+    }
+  ],
+  "EntraIDRolesActive": [
+    {
+      "PrincipalId": "00000000-0000-0000-0000-000000000004",
+      "Rolename": "User Administrator",
+      "Duration": "PT4H"
+    }
+  ],
+  "GroupRoles": [
+    {
+      "PrincipalId": "00000000-0000-0000-0000-000000000005",
+      "Rolename": "Owner",
+      "GroupId": "00000000-0000-0000-0000-000000000099"
+    }
+  ],
+  "GroupRolesActive": [
+    {
+      "PrincipalId": "00000000-0000-0000-0000-000000000006",
+      "Rolename": "Member",
+      "GroupId": "00000000-0000-0000-0000-000000000099",
+      "Duration": "P2D"
+    }
+  ],
+  "ProtectedUsers": [
+    "00000000-0000-0000-0000-000000000007",
+    "00000000-0000-0000-0000-000000000008"
+  ]
+}
+```
+
+
+### Key Sections Explained
+
+| Section | Description |
+|---------|-------------|
+| **AzureRoles** | Eligible (PIM) assignments for Azure RBAC roles |
+| **AzureRolesActive** | Active (immediate) assignments for Azure RBAC roles |
+| **EntraIDRoles** | Eligible assignments for Entra ID directory roles |
+| **EntraIDRolesActive** | Active assignments for Entra ID directory roles |
+| **GroupRoles** | Eligible assignments for Group roles |
+| **GroupRolesActive** | Active assignments for Group roles |
+| **ProtectedUsers** | Users that will never be removed in any mode |
+
+### Duration Format
+
+Durations follow the ISO 8601 standard:
+- `PT8H`: 8 hours
+- `P1D`: 1 day
+- `P2D`: 2 days
+- `P1M`: 1 month
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|-----------|------|----------|---------|-------------|
+| **KeyVaultName** | String | Yes (KeyVault mode) | | Name of Azure Key Vault containing config |
+| **SecretName** | String | Yes (KeyVault mode) | | Name of secret in Key Vault |
+| **SubscriptionId** | String | Yes | | Azure subscription ID |
+| **ConfigFilePath** | String | Yes (File mode) | | Path to local config file |
+| **Mode** | String | No | "delta" | Operating mode ("delta" or "initial") |
+| **TenantId** | String | Yes | | Azure tenant ID |
+
+## Running in Different Modes
+
+The orchestrator supports two operating modes:
+
+### Delta Mode (Default)
+
+In delta mode, the orchestrator:
+- Adds any new assignments defined in the configuration
+- Only removes assignments that were previously created by the orchestrator and are no longer in the configuration
+
+This is the safer option and suitable for ongoing management.
+
+`Invoke-EasyPIMOrchestrator -ConfigFilePath "C:\Config\pim-config.json" -TenantId "11111111-1111-1111-1111-111111111111" -SubscriptionId "22222222-2222-2222-2222-222222222222"`
+
+### Initial Mode
+
+In initial mode, the orchestrator:
+- Adds any new assignments defined in the configuration
+- Removes ALL assignments not in the configuration (except for protected users)
+
+This is more aggressive and useful for first-time setup or complete resets.
+
+Example command (initial mode)  
+`Invoke-EasyPIMOrchestrator -ConfigFilePath "C:\Config\pim-config.json" -TenantId "11111111-1111-1111-1111-111111111111" -SubscriptionId "22222222-2222-2222-2222-222222222222" -Mode "initial"`
+
+> **⚠️ CAUTION**: Initial mode will prompt for confirmation. It can potentially remove many assignments if your configuration is incomplete.
+
+## Usage Examples
+
+### From Local Configuration File
+
+Delta mode (default):  
+`Invoke-EasyPIMOrchestrator -ConfigFilePath "C:\Config\pim-config.json" -TenantId "11111111-1111-1111-1111-111111111111" -SubscriptionId "22222222-2222-2222-2222-222222222222" -Mode "initial"`
+
+Initial mode:  
+`Invoke-EasyPIMOrchestrator -ConfigFilePath "C:\Config\pim-config.json" -TenantId "11111111-1111-1111-1111-111111111111" -SubscriptionId "22222222-2222-2222-2222-222222222222" -Mode "initial"`
+
+Preview mode (shows what would happen without making changes):  
+`Invoke-EasyPIMOrchestrator -ConfigFilePath "C:\Config\pim-config.json" -TenantId "11111111-1111-1111-1111-111111111111" -SubscriptionId "22222222-2222-2222-2222-222222222222" -WhatIf`
+
+### From Azure Key Vault
+
+Delta mode (default):  
+`Invoke-EasyPIMOrchestrator -KeyVaultName "MyKeyVault" -SecretName "PIMConfig" -TenantId "11111111-1111-1111-1111-111111111111" -SubscriptionId "22222222-2222-2222-2222-222222222222"`
+
+Initial mode:
+`Invoke-EasyPIMOrchestrator -KeyVaultName "MyKeyVault" -SecretName "PIMConfig" -TenantId "11111111-1111-1111-1111-111111111111" -SubscriptionId "22222222-2222-2222-2222-222222222222" -Mode "initial"`
+
+Preview mode:  
+`Invoke-EasyPIMOrchestrator -KeyVaultName "MyKeyVault" -SecretName "PIMConfig" -TenantId "11111111-1111-1111-1111-111111111111" -SubscriptionId "22222222-2222-2222-2222-222222222222" -WhatIf`
+
+## Best Practices
+
+1. **Start with Delta Mode**: Always begin with delta mode until you're comfortable with the orchestrator.
+
+2. **Use WhatIf**: Preview changes with `-WhatIf` before applying them, especially in initial mode.
+
+3. **Include Protected Users**: Always populate the `ProtectedUsers` array with critical account IDs such as:
+   - Your personal admin account
+   - Break-glass accounts
+   - Service accounts that manage PIM
+
+4. **Version Control**: Keep your configuration file in source control and track changes.
+
+5. **Proper Scoping**: Be as specific as possible with role scopes to follow least privilege.
+
+6. **Test in Non-Production**: Always test changes in a non-production environment first.
+
+## Troubleshooting
+
+### Common Issues
+
+| Issue | Possible Cause | Solution |
+|-------|---------------|----------|
+| **Assignment creation fails** | Principal doesn't exist | Verify all principal IDs in your config |
+| **Cannot find role** | Typo in role name | Ensure exact role names match Azure/Entra ID |
+| **Access denied** | Insufficient permissions | Ensure you have required permissions for all operations |
+| **Duration format error** | Invalid ISO 8601 format | Ensure durations follow proper format (PT8H, P1D, etc.) |
+
+### Logging and Diagnostics
+
+The orchestrator provides detailed logging with different status indicators:
+
+- ✅ Success operations
+- ℹ️ Informational messages
+- ⚙️ Processing operations
+- ⚠️ Warning indicators
+- ❌ Error messages
+
+For additional debugging, use the `-Verbose` parameter:
+
+`Invoke-EasyPIMOrchestrator -ConfigFilePath "C:\Config\pim-config.json" -TenantId "..." -SubscriptionId "..." -Verbose`
+
+## Frequently Asked Questions
+
+### Q: Can I manage cross-tenant PIM assignments?
+A: No, each orchestrator run targets a single tenant. You'll need separate runs for multiple tenants.
+
+### Q: How do I find the correct role names and IDs?
+A: Use the following commands:
+- Azure roles: `Get-AzRoleDefinition`
+- Entra ID roles: `Get-MgDirectoryRole`
+- Principal IDs: `Get-MgUser` or `Get-MgServicePrincipal`
+
+### Q: Can I schedule the orchestrator to run automatically?
+A: Yes, you can create an Azure Automation runbook or a scheduled task to run the orchestrator periodically.
+
+### Q: What happens if my configuration file has an error?
+A: The orchestrator will validate the configuration and report any issues before making changes.
+
+### Q: How do I update existing assignments?
+A: Modify your configuration file and run the orchestrator again. It will reconcile changes automatically.
+
+## Security Considerations
+
+1. **Protected Users**: Always include critical accounts in the `ProtectedUsers` list.
+
+2. **Key Vault Security**: When using Key Vault, ensure proper access controls.
+
+3. **Credential Management**: Use appropriate authentication when connecting to Azure.
+
+4. **Principle of Least Privilege**: Only grant necessary permissions to the orchestrator identity.
+
+5. **Change Tracking**: Consider implementing audit logging for orchestrator runs.
+
+---
+
+## Contributing
+
+Contributions to EasyPIM are welcome! Please submit pull requests or open issues on our GitHub repository.
+
+## License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
