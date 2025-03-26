@@ -105,6 +105,39 @@ The configuration file follows a JSON structure with these key sections:
 | **GroupRolesActive** | Active assignments for Group roles |
 | **ProtectedUsers** | Users that will never be removed in any mode |
 
+### Eligible Assignment Duration
+
+For eligible assignments, you can specify whether they should be permanent or time-bound:
+
+- **Permanent Eligible Assignments**: Set `"Permanent": true` to create assignments that don't expire
+- **Time-bound Eligible Assignments**: Set `"Duration": "P90D"` (using ISO 8601 format) to specify a custom duration
+- **Default Behavior**: If neither is specified, the maximum duration allowed by the role policy will be used
+
+Examples:
+
+```json
+"AzureRoles": [
+  {
+    "PrincipalId": "00000000-0000-0000-0000-000000000001",
+    "Role": "Reader",
+    "Scope": "/subscriptions/12345678-1234-1234-1234-123456789012",
+    "Permanent": true  // This assignment will never expire
+  },
+  {
+    "PrincipalId": "00000000-0000-0000-0000-000000000002",
+    "Role": "Contributor",
+    "Scope": "/subscriptions/12345678-1234-1234-1234-123456789012",
+    "Duration": "P90D"  // This assignment will expire after 90 days
+  },
+  {
+    "PrincipalId": "00000000-0000-0000-0000-000000000003",
+    "Role": "Owner",
+    "Scope": "/subscriptions/12345678-1234-1234-1234-123456789012"
+    // No duration specified - will use maximum allowed by policy
+  }
+]```
+
+
 ### Duration Format
 
 Durations follow the ISO 8601 standard:
