@@ -135,7 +135,8 @@ Examples:
     "Scope": "/subscriptions/12345678-1234-1234-1234-123456789012"
     // No duration specified - will use maximum allowed by policy
   }
-]```
+]
+```
 
 
 ### Duration Format
