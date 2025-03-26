@@ -105,6 +105,17 @@ Durations follow the ISO 8601 standard:
 - `P1M`: 1 month
 - `P90D`: 90 days
 
+### Duration and Permanence Options
+
+For all assignment types (both eligible and active):
+
+- **Permanent Assignment**: Set `"Permanent": true` for assignments that don't expire
+- **Time-bound Assignment**: Set `"Duration": "P90D"` for assignments with specific duration
+- **Default Behavior**: If neither is specified, maximum allowed duration by policy will be used
+- **Precedence**: If both `Permanent` and `Duration` are specified in the same assignment, the `Permanent` flag takes precedence (the assignment will be permanent and the Duration value will be ignored)
+
+> **Note**: The `Permanent` flag works the same way for both eligible and active assignments. When set to `true`, it creates assignments that don't expire regardless of assignment type.
+
 ## Parameters
 
 | Parameter | Type | Required | Default | Description |
