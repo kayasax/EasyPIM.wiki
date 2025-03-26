@@ -46,48 +46,39 @@ The configuration file follows a JSON structure with these key sections:
     {
       "PrincipalId": "00000000-0000-0000-0000-000000000001",
       "Role": "Reader",
-      "Scope": "/subscriptions/12345678-1234-1234-1234-123456789012"
-    }
-  ],
-  "AzureRolesActive": [
+      "Scope": "/subscriptions/12345678-1234-1234-1234-123456789012",
+      "Permanent": true
+    },
     {
       "PrincipalId": "00000000-0000-0000-0000-000000000002",
       "Role": "Contributor",
       "Scope": "/subscriptions/12345678-1234-1234-1234-123456789012",
+      "Duration": "P90D"
+    }
+  ],
+  "AzureRolesActive": [
+    {
+      "PrincipalId": "00000000-0000-0000-0000-000000000003",
+      "Role": "Reader",
+      "Scope": "/subscriptions/12345678-1234-1234-1234-123456789012",
       "Duration": "PT8H"
+    },
+    {
+      "PrincipalId": "00000000-0000-0000-0000-000000000004",
+      "Role": "Reader",
+      "Scope": "/subscriptions/12345678-1234-1234-1234-123456789012",
+      "Permanent": true
     }
   ],
   "EntraIDRoles": [
     {
-      "PrincipalId": "00000000-0000-0000-0000-000000000003",
-      "Rolename": "Global Administrator"
-    }
-  ],
-  "EntraIDRolesActive": [
-    {
-      "PrincipalId": "00000000-0000-0000-0000-000000000004",
-      "Rolename": "User Administrator",
-      "Duration": "PT4H"
-    }
-  ],
-  "GroupRoles": [
-    {
       "PrincipalId": "00000000-0000-0000-0000-000000000005",
-      "Rolename": "Owner",
-      "GroupId": "00000000-0000-0000-0000-000000000099"
-    }
-  ],
-  "GroupRolesActive": [
-    {
-      "PrincipalId": "00000000-0000-0000-0000-000000000006",
-      "Rolename": "Member",
-      "GroupId": "00000000-0000-0000-0000-000000000099",
-      "Duration": "P2D"
+      "Rolename": "Global Administrator",
+      "Permanent": true
     }
   ],
   "ProtectedUsers": [
-    "00000000-0000-0000-0000-000000000007",
-    "00000000-0000-0000-0000-000000000008"
+    "00000000-0000-0000-0000-000000000099"
   ]
 }
 ```
@@ -105,40 +96,6 @@ The configuration file follows a JSON structure with these key sections:
 | **GroupRolesActive** | Active assignments for Group roles |
 | **ProtectedUsers** | Users that will never be removed in any mode |
 
-### Eligible Assignment Duration
-
-For eligible assignments, you can specify whether they should be permanent or time-bound:
-
-- **Permanent Eligible Assignments**: Set `"Permanent": true` to create assignments that don't expire
-- **Time-bound Eligible Assignments**: Set `"Duration": "P90D"` (using ISO 8601 format) to specify a custom duration
-- **Default Behavior**: If neither is specified, the maximum duration allowed by the role policy will be used
-
-Examples:
-
-```json
-"AzureRoles": [
-  {
-    "PrincipalId": "00000000-0000-0000-0000-000000000001",
-    "Role": "Reader",
-    "Scope": "/subscriptions/12345678-1234-1234-1234-123456789012",
-    "Permanent": true  // This assignment will never expire
-  },
-  {
-    "PrincipalId": "00000000-0000-0000-0000-000000000002",
-    "Role": "Contributor",
-    "Scope": "/subscriptions/12345678-1234-1234-1234-123456789012",
-    "Duration": "P90D"  // This assignment will expire after 90 days
-  },
-  {
-    "PrincipalId": "00000000-0000-0000-0000-000000000003",
-    "Role": "Owner",
-    "Scope": "/subscriptions/12345678-1234-1234-1234-123456789012"
-    // No duration specified - will use maximum allowed by policy
-  }
-]
-```
-
-
 ### Duration Format
 
 Durations follow the ISO 8601 standard:
@@ -146,6 +103,7 @@ Durations follow the ISO 8601 standard:
 - `P1D`: 1 day
 - `P2D`: 2 days
 - `P1M`: 1 month
+- `P90D`: 90 days
 
 ## Parameters
 
@@ -180,7 +138,7 @@ In initial mode, the orchestrator:
 
 This is more aggressive and useful for first-time setup or complete resets.
 
-Example command (initial mode)  
+Example command (initial mode)
 `Invoke-EasyPIMOrchestrator -ConfigFilePath "C:\Config\pim-config.json" -TenantId "11111111-1111-1111-1111-111111111111" -SubscriptionId "22222222-2222-2222-2222-222222222222" -Mode "initial"`
 
 > **⚠️ CAUTION**: Initial mode will prompt for confirmation. It can potentially remove many assignments if your configuration is incomplete.
@@ -189,24 +147,24 @@ Example command (initial mode)
 
 ### From Local Configuration File
 
-Delta mode (default):  
+Delta mode (default):
 `Invoke-EasyPIMOrchestrator -ConfigFilePath "C:\Config\pim-config.json" -TenantId "11111111-1111-1111-1111-111111111111" -SubscriptionId "22222222-2222-2222-2222-222222222222" -Mode "initial"`
 
-Initial mode:  
+Initial mode:
 `Invoke-EasyPIMOrchestrator -ConfigFilePath "C:\Config\pim-config.json" -TenantId "11111111-1111-1111-1111-111111111111" -SubscriptionId "22222222-2222-2222-2222-222222222222" -Mode "initial"`
 
-Preview mode (shows what would happen without making changes):  
+Preview mode (shows what would happen without making changes):
 `Invoke-EasyPIMOrchestrator -ConfigFilePath "C:\Config\pim-config.json" -TenantId "11111111-1111-1111-1111-111111111111" -SubscriptionId "22222222-2222-2222-2222-222222222222" -WhatIf`
 
 ### From Azure Key Vault
 
-Delta mode (default):  
+Delta mode (default):
 `Invoke-EasyPIMOrchestrator -KeyVaultName "MyKeyVault" -SecretName "PIMConfig" -TenantId "11111111-1111-1111-1111-111111111111" -SubscriptionId "22222222-2222-2222-2222-222222222222"`
 
 Initial mode:
 `Invoke-EasyPIMOrchestrator -KeyVaultName "MyKeyVault" -SecretName "PIMConfig" -TenantId "11111111-1111-1111-1111-111111111111" -SubscriptionId "22222222-2222-2222-2222-222222222222" -Mode "initial"`
 
-Preview mode:  
+Preview mode:
 `Invoke-EasyPIMOrchestrator -KeyVaultName "MyKeyVault" -SecretName "PIMConfig" -TenantId "11111111-1111-1111-1111-111111111111" -SubscriptionId "22222222-2222-2222-2222-222222222222" -WhatIf`
 
 ## Best Practices
