@@ -1,5 +1,33 @@
 # EasyPIM Orchestrator
 
+## Table of Contents
+- [Overview](#overview)
+- [Purpose and Benefits](#purpose-and-benefits)
+- [Prerequisites](#prerequisites)
+- [Configuration File Structure](#configuration-file-structure)
+  - [Configuration Sample](#configuration-sample)
+  - [Key Sections Explained](#key-sections-explained)
+  - [Duration Format](#duration-format)
+  - [Duration and Permanence Options](#duration-and-permanence-options)
+- [Parameters](#parameters)
+- [Running in Different Modes](#running-in-different-modes)
+  - [Delta Mode (Default)](#delta-mode-default)
+  - [Initial Mode](#initial-mode)
+- [Handling of Inherited Assignments](#handling-of-inherited-assignments)
+  - [What are Inherited Assignments?](#what-are-inherited-assignments)
+  - [How EasyPIM Handles Inherited Assignments](#how-easypim-handles-inherited-assignments)
+- [Usage Examples](#usage-examples)
+  - [From Local Configuration File](#from-local-configuration-file)
+  - [From Azure Key Vault](#from-azure-key-vault)
+- [Best Practices](#best-practices)
+- [Troubleshooting](#troubleshooting)
+  - [Common Issues](#common-issues)
+  - [Logging and Diagnostics](#logging-and-diagnostics)
+- [Frequently Asked Questions](#frequently-asked-questions)
+- [Security Considerations](#security-considerations)
+- [Contributing](#contributing)
+- [License](#license)
+
 ## Overview
 
 The `Invoke-EasyPIMOrchestrator` function is a comprehensive solution for managing Privileged Identity Management (PIM) assignments across Azure, Entra ID (formerly Azure AD), and Groups. It provides a declarative approach to PIM management, allowing you to define desired state in a configuration file and automatically apply it.
@@ -153,6 +181,31 @@ Example command (initial mode)
 `Invoke-EasyPIMOrchestrator -ConfigFilePath "C:\Config\pim-config.json" -TenantId "11111111-1111-1111-1111-111111111111" -SubscriptionId "22222222-2222-2222-2222-222222222222" -Mode "initial"`
 
 > **⚠️ CAUTION**: Initial mode will prompt for confirmation. It can potentially remove many assignments if your configuration is incomplete.
+
+## Handling of Inherited Assignments
+
+The orchestrator intelligently handles inherited role assignments, particularly in delta cleanup mode:
+
+### What are Inherited Assignments?
+
+Inherited assignments are role assignments that come from a higher scope, such as:
+- Assignments made at a Management Group level that apply to subscriptions
+- Assignments made at a subscription level that apply to resource groups
+- Assignments made at a resource group level that apply to resources
+
+### How EasyPIM Handles Inherited Assignments
+
+1. **Detection**: The orchestrator identifies inherited assignments through various indicators:
+   - Assignments with `memberType = "Inherited"`
+   - Assignments with `ScopeType = "managementgroup"`
+   - Assignments with `ScopeId` containing management group references
+
+2. **Preservation**: Inherited assignments are never removed, even if they're not in your configuration file.
+
+3. **Logging**: When an inherited assignment is detected, it will be logged with a message like:
+```
+ℹ️ Inherited assignment detected: PrincipalId=00000000-0000-0000-0000-000000000001, Role=Reader, Scope=/subscriptions/12345678-1234-1234-1234-123456789012
+```
 
 ## Usage Examples
 
