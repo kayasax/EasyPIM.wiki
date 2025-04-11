@@ -1,5 +1,7 @@
 # EasyPIM Orchestrator
 
+![2025-04-11_17h36_42](https://github.com/user-attachments/assets/7fb56aaa-d2a2-4ec1-9711-2399c50dc91a)
+
 ## Table of Contents
 - [Overview](#overview)
 - [Purpose and Benefits](#purpose-and-benefits)
