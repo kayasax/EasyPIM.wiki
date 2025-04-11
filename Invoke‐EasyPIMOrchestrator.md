@@ -9,6 +9,7 @@
   - [Key Sections Explained](#key-sections-explained)
   - [Duration Format](#duration-format)
   - [Duration and Permanence Options](#duration-and-permanence-options)
+  - [Multiple Principals for the Same Assignment](#multiple-principals-for-the-same-assignment)
 - [Parameters](#parameters)
 - [Running in Different Modes](#running-in-different-modes)
   - [Delta Mode (Default)](#delta-mode-default)
@@ -25,6 +26,7 @@
   - [Logging and Diagnostics](#logging-and-diagnostics)
 - [Frequently Asked Questions](#frequently-asked-questions)
 - [Security Considerations](#security-considerations)
+- [Protected Roles and Users](#protected-roles-and-users)
 - [Contributing](#contributing)
 - [License](#license)
 
@@ -118,7 +120,7 @@ The configuration file follows a JSON structure with these key sections:
 |---------|-------------|
 | **AzureRoles** | Eligible (PIM) assignments for Azure RBAC roles |
 | **AzureRolesActive** | Active (immediate) assignments for Azure RBAC roles |
-| **EntraIDRoles** | Eligible assignments for Entra ID directory roles |
+| **EntraIDRoles** | Eligible assignments for Entra ID directory roles. **Note**: Administrative Unit (AU) scoped assignments are detected but cannot be removed automatically due to API limitations |
 | **EntraIDRolesActive** | Active assignments for Entra ID directory roles |
 | **GroupRoles** | Eligible assignments for Group roles |
 | **GroupRolesActive** | Active assignments for Group roles |
@@ -144,6 +146,25 @@ For all assignment types (both eligible and active):
 
 > **Note**: The `Permanent` flag works the same way for both eligible and active assignments. When set to `true`, it creates assignments that don't expire regardless of assignment type.
 
+### Multiple Principals for the Same Assignment
+
+To assign the same role to multiple principals on the same scope with identical settings, you can use the `PrincipalIds` array property instead of `PrincipalId`:
+
+```json
+"AzureRoles": [
+  {
+    "PrincipalIds": [
+      "00000000-0000-0000-0000-000000000001",
+      "00000000-0000-0000-0000-000000000002",
+      "00000000-0000-0000-0000-000000000003"
+    ],
+    "Rolename": "Reader",
+    "Scope": "/subscriptions/12345678-1234-1234-1234-123456789012",
+    "Duration": "P90D"
+  }
+]
+```
+
 ## Parameters
 
 | Parameter | Type | Required | Default | Description |
@@ -154,6 +175,9 @@ For all assignment types (both eligible and active):
 | **ConfigFilePath** | String | Yes (File mode) | | Path to local config file |
 | **Mode** | String | No | "delta" | Operating mode ("delta" or "initial") |
 | **TenantId** | String | Yes | | Azure tenant ID |
+| **Operations** | String[] | No | "All" | Filter operations by role type ("All", "AzureRoles", "EntraRoles", "GroupRoles") |
+| **SkipAssignments** | Switch | No | $false | Skip the assignment creation process |
+| **SkipCleanup** | Switch | No | $false | Skip the cleanup process (useful for debugging) |
 
 ## Running in Different Modes
 
@@ -220,6 +244,9 @@ Initial mode:
 Preview mode (shows what would happen without making changes):
 `Invoke-EasyPIMOrchestrator -ConfigFilePath "C:\Config\pim-config.json" -TenantId "11111111-1111-1111-1111-111111111111" -SubscriptionId "22222222-2222-2222-2222-222222222222" -WhatIf`
 
+Skip cleanup:
+`Invoke-EasyPIMOrchestrator -ConfigFilePath "C:\Config\pim-config.json" -TenantId "11111111-1111-1111-1111-111111111111" -SubscriptionId "22222222-2222-2222-2222-222222222222" -SkipCleanup`
+
 ### From Azure Key Vault
 
 Delta mode (default):
@@ -230,6 +257,9 @@ Initial mode:
 
 Preview mode:
 `Invoke-EasyPIMOrchestrator -KeyVaultName "MyKeyVault" -SecretName "PIMConfig" -TenantId "11111111-1111-1111-1111-111111111111" -SubscriptionId "22222222-2222-2222-2222-222222222222" -WhatIf`
+
+Skip cleanup:
+`Invoke-EasyPIMOrchestrator -KeyVaultName "MyKeyVault" -SecretName "PIMConfig" -TenantId "11111111-1111-1111-1111-111111111111" -SubscriptionId "22222222-2222-2222-2222-222222222222" -SkipCleanup`
 
 ## Best Practices
 
@@ -258,6 +288,7 @@ Preview mode:
 | **Cannot find role** | Typo in role name | Ensure exact role names match Azure/Entra ID |
 | **Access denied** | Insufficient permissions | Ensure you have required permissions for all operations |
 | **Duration format error** | Invalid ISO 8601 format | Ensure durations follow proper format (PT8H, P1D, etc.) |
+| **Administrative Unit scoped assignments not removed** | API limitation | AU-scoped Entra role assignments are detected but skipped during cleanup due to API limitations. Remove these manually |
 
 ### Logging and Diagnostics
 
@@ -268,6 +299,7 @@ The orchestrator provides detailed logging with different status indicators:
 - ⚙️ Processing operations
 - ⚠️ Warning indicators
 - ❌ Error messages
+- 🛡️ Username with role 'RoleName' is a protected user, skipping
 
 For additional debugging, use the `-Verbose` parameter:
 
@@ -293,6 +325,9 @@ A: The orchestrator will validate the configuration and report any issues before
 ### Q: How do I update existing assignments?
 A: Modify your configuration file and run the orchestrator again. It will reconcile changes automatically.
 
+### Q: Why aren't my Entra ID role assignments scoped to Administrative Units being removed?
+A: Due to current API limitations, the removal of Entra ID role assignments scoped to Administrative Units is not supported in the automatic cleanup process. These assignments will be detected and reported during execution, but you'll need to remove them manually. The orchestrator will output detailed information about these assignments to help you identify them.
+
 ## Security Considerations
 
 1. **Protected Users**: Always include critical accounts in the `ProtectedUsers` list.
@@ -305,6 +340,21 @@ A: Modify your configuration file and run the orchestrator again. It will reconc
 
 5. **Change Tracking**: Consider implementing audit logging for orchestrator runs.
 
+## Protected Roles and Users
+
+The orchestrator includes built-in safeguards to prevent accidental removal of critical access.
+
+### Protected Users
+
+Users specified in the `ProtectedUsers` array will never have their assignments removed, even in initial mode:
+
+```json
+"ProtectedUsers": [
+  "7a55ec4d-028e-4ff1-8ee9-93da07b6d5d5", // Break-glass account
+  "9f2aacfc-8c80-41a7-ba07-121e0cb29757"  // Administrator account
+]
+```
+
 ---
 
 ## Contributing
@@ -314,4 +364,5 @@ Contributions to EasyPIM are welcome! Please submit pull requests or open issues
 ## License
 
 This project is licensed under the MIT License - see the LICENSE file for details.
+`
 
