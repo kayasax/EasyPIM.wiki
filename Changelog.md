@@ -1,7 +1,7 @@
-V1.8
+V1.8  
 Releasing the Invoke-EasyPIMOrchestrator "your PIM assignments as code"
 
-V1.7.7
+V1.7.7  
 Add the Copy-PIMEntraRoleEligibleAssignment commandlet
 
 V1.7.6  
