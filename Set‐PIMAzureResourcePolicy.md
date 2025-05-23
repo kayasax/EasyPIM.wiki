@@ -22,7 +22,14 @@ Set-PIMAzureResourcePolicy -TenantID $tenantID -Scope $scope -rolename "webmaste
 ```pwsh
 Set-PIMAzureResourcePolicy  -Notification_Activation_Alert @{"isDefaultRecipientEnabled"="true"; "notificationLevel"="Critical";"Recipients" = @("alert1@domain.com","alert3@domain.com")} -TenantID $tenantID -subscriptionID $subscriptionID -rolename webmaster 
 ```
-
+🔷 Enable authentication context and set value to "c1"  
+```pwsh
+Set-PIMAzureResourcePolicy -TenantID $tenantID -SubscriptionId $subscriptionID -rolename "webmaster" -AuthenticationContext_Enabled $true -AuthenticationContext_Value "c1"
+```
+🔷 Require justification and MFA for active assignments
+```pwsh
+Set-PIMAzureResourcePolicy -TenantID $tenantID -SubscriptionId $subscriptionID -rolename "contributor" -ActiveAssignationRequirement "Justification","MultiFactorAuthentication"
+```
 ### Parameters:
 |Parameter|description|
 |---|---|
@@ -30,7 +37,10 @@ Set-PIMAzureResourcePolicy  -Notification_Activation_Alert @{"isDefaultRecipient
 |`$SubscriptionId`| Subscription ID|
 |`$scope`| scope if different from subscription|
 |`$rolename`| name of the roles to update|   
-|`$ActivationDuration`| Maximum activation duration (Duration ref https://en.wikipedia.org/wiki/ISO_8601#Durations)|
+|`$AuthenticationContext_Enabled` | Is authentication context required? ($true/$false) |  
+|`$AuthenticationContext_Value` | Authentication context value (e.g., "c1") |  
+|`$ActiveAssignationRequirement` | Accepted values: "None" or one or more options from "Justification", "MultiFactorAuthentication" ex -ActiveAssignationRequirement "Justification","MultiFactorAuthentication" WARNING: options are CASE SENSITIVE! |  
+|`$ActivationDuration`| Maximum activation duration (Duration ref https://en.wikipedia.org/wiki/ISO_8601#Durations)|  
 |`$ActivationRequirement `| Accepted values: "None" or one or more options from "Justification", "MultiFactorAuthentication", "Ticketing" ex `-ActivationRequirement "justification","Ticketing"` WARNING: options are CASE SENSITIVE!|
 |`$ApprovalRequired`| Is approval required to activate a role? ($true/$false)|
 |`$Approvers`| Array of approvers in the format: @(@{"Id"="XXXXXX";"Name"="John":"Type"="user/group"}, .... )|
