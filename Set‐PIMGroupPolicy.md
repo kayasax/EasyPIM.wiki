@@ -18,6 +18,9 @@ Configure the PIM member or owner settings for a group
 |`$TenantID`| Entra ID TenantID|
 |`$groupID`| Id of the group to update |
 |`$type`| member or owner |   
+|`$AuthenticationContext_Enabled` | Is authentication context required? ($true/$false) |
+|`$AuthenticationContext_Value` | Authentication context value (e.g., "c1") |
+|`$ActiveAssignationRequirement` | Accepted values: "None" or one or more options from "Justification", "MultiFactorAuthentication" ex -ActiveAssignationRequirement "Justification","MultiFactorAuthentication" WARNING: options are CASE SENSITIVE! |
 |`$ActivationDuration`| Maximum activation duration (Duration ref https://en.wikipedia.org/wiki/ISO_8601#Durations)|
 |`$ActivationRequirement `| Accepted values: "None" or one or more options from "Justification", "MultiFactorAuthentication", "Ticketing" ex `-ActivationRequirement "justification","Ticketing"` WARNING: options are CASE SENSITIVE!|
 |`$ApprovalRequired`| Is approval required to activate a role? ($true/$false)|
