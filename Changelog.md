@@ -1,4 +1,7 @@
 V1.8  
+Add Graph pagination to receive all results (previously it was only the first 50)
+
+V1.8  
 Releasing the Invoke-EasyPIMOrchestrator "your PIM assignments as code"
 
 V1.7.7  
