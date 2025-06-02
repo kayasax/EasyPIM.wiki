@@ -20,3 +20,9 @@
 . https://github.com/kayasax/EasyPIM/wiki/Documentation#group-assignment-cmdlets[Assignment]
 . https://github.com/kayasax/EasyPIM/wiki/Documentation#group-approval-cmdlets[Approval]
 ====
+
+## Use cases
+[%collapsible]
+====
+. https://github.com/kayasax/EasyPIM/wiki/Documentation#entra-role-policy-role-settings-cmdlets[Policy]
+====
