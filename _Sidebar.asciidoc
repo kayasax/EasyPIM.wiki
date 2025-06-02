@@ -24,5 +24,5 @@
 ## Use cases
 [%collapsible]
 ====
-. https://github.com/kayasax/EasyPIM/wiki/Documentation#entra-role-policy-role-settings-cmdlets[Policy]
+. https://github.com/kayasax/EasyPIM/wiki/Use-Cases#who-is-assigned-role-x[Who is assign X role]
 ====
