@@ -1,4 +1,7 @@
-V1.8  
+V1.8.4  
+Fix scope validation for Azure get-pimAzure*assignment
+
+V1.8.3  
 Add Graph pagination to receive all results (previously it was only the first 50)
 
 V1.8  
