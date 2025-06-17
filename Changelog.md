@@ -1,3 +1,6 @@
+V1.8.4.2  
+Fix #107: Add missing ActiveAssignment requirements processing to import functions
+
 V1.8.4  
 Fix scope validation for Azure get-pimAzure*assignment
 
