@@ -1,4 +1,7 @@
-## 📝 Documentation
+# 📝 Documentation
+
+## EasyPIM help by type
+
 .Entra Role
 [%collapsible]
 ====
@@ -20,6 +23,9 @@
 . https://github.com/kayasax/EasyPIM/wiki/Documentation#group-assignment-cmdlets[Assignment]
 . https://github.com/kayasax/EasyPIM/wiki/Documentation#group-approval-cmdlets[Approval]
 ====
+
+## EasyPIM Orchestrator
+https://github.com/kayasax/EasyPIM/wiki/Invoke%E2%80%90EasyPIMOrchestrator-step%E2%80%90by%E2%80%90step-guide[Step-by-step guide]
 
 ## Use cases
 [%collapsible]
