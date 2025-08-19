@@ -1,4 +1,4 @@
-V1.9.1 
+V1.9.1  
 Fix: Authentication context is now correctly implemented in copy / export / import functions for Entra roles
  
 V1.9  
