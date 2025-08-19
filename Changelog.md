@@ -1,3 +1,9 @@
+V1.9.1 
+Fix: Authentication context is now correctly implemented in copy / export / import functions for Entra roles
+ 
+V1.9  
+New: Invoke-EasyPIMOrchestrator now let you define your policies from the configuration file. The full spectrum is now coverted from protected accounts, policies and assignments.
+
 V1.8.4.3  
 Fix #107: Add missing ActiveAssignment requirements processing to import functions
 
