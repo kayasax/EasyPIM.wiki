@@ -1,3 +1,8 @@
+V1.9.2  
+Fix: Copy-PIMEntraRolePolicy now support multiple role names  
+Fix: Show-PIMReport handles empty data  
+Enhancement: rolenames are no more case-sensitive
+
 V1.9.1  
 Fix: Authentication context is now correctly implemented in copy / export / import functions for Entra roles
  
