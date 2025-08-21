@@ -1,3 +1,7 @@
+V1.9.3  
+Fix: Orchestrator Entra policy payload corrections  
+Enhancement: automatically remove MFA when authentication context is specified 
+
 V1.9.2  
 Fix: Copy-PIMEntraRolePolicy now support multiple role names  
 Fix: Show-PIMReport handles empty data  
