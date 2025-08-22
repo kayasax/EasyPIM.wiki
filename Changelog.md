@@ -1,3 +1,9 @@
+V1.9.4  
+Orchestrator Group policy PATCH stability
+   - Filter out null rule entries before PATCH to avoid Graph schema errors (rules: [ null ]).
+   - Re-filter during per‑rule isolation; isolation triggers only after a global PATCH failure.
+   - Policy summary now increments Failed on apply errors (no false "Applied" on error paths).
+
 V1.9.3  
 Fix: Orchestrator Entra policy payload corrections  
 Enhancement: automatically remove MFA when authentication context is specified 
