@@ -2,13 +2,23 @@
 
 A safe, step-by-step plan to exercise the orchestrator and policies in a real tenant. Each step includes a minimal JSON and a preview (-WhatIf) run before applying.
 
+## Module Architecture Overview
+
+EasyPIM is now split into two complementary modules:
+
+- **EasyPIM** (Core Module): Provides individual PIM management functions for backup, restore, policy configuration, and assignment management. Use this for targeted operations and building custom scripts.
+
+- **EasyPIM.Orchestrator**: Provides comprehensive configuration management through `Invoke-EasyPIMOrchestrator`, policy drift detection, and end-to-end workflows. This module depends on the core EasyPIM module.
+
+This guide focuses on the orchestrator workflows, but individual core functions can be used independently for specific tasks.
+
 ## Table of Contents
 
 1. [Step 0 — Backup current policies (once)](#step-0)
 2. [Step 1 — Minimal config: ProtectedUsers only](#step-1)
 3. [Step 2 — Entra role policy (inline)](#step-2)
 4. [Step 3 — Entra role policy (template)](#step-3)
-5. [Step 4 — Entra role policy (file/CSV, legacy import) \[DEPRECATED\]](#step-4)
+5. [Step 4 — Entra role policy (file/CSV, legacy import) (DEPRECATED)](#step-4)
 6. [Step 5 — Entra role assignments (multiple assignments per role supported)](#step-5)
 7. [Step 6 — Azure role policy (inline; Scope is required)](#step-6)
 8. [Step 7 — Azure role policy (template)](#step-7)
@@ -19,7 +29,8 @@ A safe, step-by-step plan to exercise the orchestrator and policies in a real te
 13. [Step 12 — Use the Same Config from Azure Key Vault (Optional)](#step-12)
 14. [Step 13 — (Optional, Destructive) Reconcile with initial mode](#step-13)
 15. [Step 14 — Comprehensive policy validation (all options)](#step-14)
-16. [Step 15 — (Optional) CI/CD automation (GitHub Actions + Key Vault)](#step-15)
+16. [Step 15 — Detect policy drift with Test-PIMPolicyDrift](#step-15)
+17. [Step 16 — (Optional) CI/CD automation (GitHub Actions + Key Vault)](#step-16)
 17. [Appendix — Tips & Safety Gates](#appendix)
 
 
@@ -27,8 +38,38 @@ A safe, step-by-step plan to exercise the orchestrator and policies in a real te
 
 - TenantId and SubscriptionId for the target environment
 - Principal Object IDs (Users/Groups/Service Principals) to test with
-- EasyPIM module installed and authenticated context
+- **EasyPIM modules installed and authenticated context:**
+  - `EasyPIM` (core module) - provides backup, individual role management, and policy functions
+  - `EasyPIM.Orchestrator` - provides orchestration capabilities (`Invoke-EasyPIMOrchestrator`)
 - Path for your config file, e.g., `C:\Config\pim-config.json`
+
+### Module Installation
+
+```powershell
+# Install both modules from PowerShell Gallery
+Install-Module -Name EasyPIM -Scope CurrentUser
+Install-Module -Name EasyPIM.Orchestrator -Scope CurrentUser
+
+# Import modules (orchestrator automatically imports core as dependency)
+Import-Module EasyPIM.Orchestrator
+```
+
+**Note:** The `EasyPIM.Orchestrator` module depends on the core `EasyPIM` module and will automatically import it. You can work with individual PIM functions using the core module alone, or use the orchestrator for comprehensive configuration management.
+
+### Authentication Setup
+
+Before running any commands, establish authenticated sessions:
+
+```powershell
+# Connect to Microsoft Graph (required for Entra ID PIM operations)
+Connect-MgGraph -Scopes "RoleManagement.ReadWrite.Directory"
+
+# Connect to Azure (required for Azure resource PIM operations)
+Connect-AzAccount
+Set-AzContext -SubscriptionId "<your-subscription-id>"
+```
+
+**Note:** The orchestrator includes automatic connection checks and will prompt if authentication is missing.
 
 Tip: Keep one file and replace/append sections as you move through steps.
 
@@ -37,6 +78,8 @@ Tip: Keep one file and replace/append sections as you move through steps.
 ## Step 0 — Backup current policies (once)
 
 > **Note:** This step may take up to an hour depending on the number of roles and policies in your tenant.
+
+> **Note:** Backup functions (`Backup-PIMEntraRolePolicy`, `Backup-PIMAzureResourcePolicy`) are provided by the core `EasyPIM` module.
 
 > By default, `Backup-PIMAzureResourcePolicy` works at the subscription level. If you want to back up policies at a different scope, you can use the `-scope` parameter instead of `-subscriptionID`.
 
@@ -228,7 +271,7 @@ Invoke-EasyPIMOrchestrator -ConfigFilePath "C:\Config\pim-config.json" -TenantId
 > **Deprecated:** The `EntraRolePolicies` array with `PolicySource`/`PolicyFile` is a legacy import pattern and will be removed in a future release. Prefer the nested `EntraRoles.Policies` block with `Template` or inline properties for new configurations.
 
 
-You can export an Entra role policy to CSV using `Export-PIMEntraRolePolicy`. This is useful for backup, migration, or editing policies outside the orchestrator. You can also use custom roles (e.g., `testrole`) for this process.
+You can export an Entra role policy to CSV using `Export-PIMEntraRolePolicy` (from the core `EasyPIM` module). This is useful for backup, migration, or editing policies outside the orchestrator. You can also use custom roles (e.g., `testrole`) for this process.
 
 Example export command:
 
@@ -815,6 +858,8 @@ Multiple principals
 
 Group policies ARE supported (Get-PIMGroupPolicy / Set-PIMGroupPolicy). The orchestrator resolves group policies via `GroupRoles.Policies` (preferred) or the deprecated `GroupPolicies` / `Policies.Groups` formats. We'll DEFINE a minimal policy first, then add assignments referencing it. This mirrors the security-first approach: establish guardrails (policy) before granting access (assignments).
 
+> Heads-up: AuthenticationContext_* in a shared template is ignored for Group policies. You can leave it in the template for Entra/Azure roles, but it won’t be applied to Groups.
+
 > NOTE: In `GroupRoles.Policies` you may use either the group GUID (treated as `GroupId`) or a readable display name key (treated as `GroupName`). The orchestrator will resolve `GroupName` to `GroupId` at runtime. For production/stable configs prefer GUIDs to avoid ambiguity when duplicate or renamed groups exist. Assignments still require an explicit `groupId` field.
 
 > QUICK NOTE (Auto‑Deferral): If a Group policy targets a group that is not yet PIM‑eligible (e.g. on‑premises synced or not onboarded), the orchestrator now DEFERS that policy instead of failing. It records status `DeferredNotEligible`, proceeds with the rest of the run, then automatically retries those deferred group policies after the assignment phase. The final summary prints a `DEFERRED GROUP POLICIES` block showing Applied / Still Not Eligible / Failed counts. To resolve a persistent `Still Not Eligible` state: (1) ensure the group is a cloud security group (not synced or M365 type unsupported), (2) enable PIM for the group in the portal (preview blade), then re-run the orchestrator. No action needed if the group becomes eligible mid‑run; the retry will apply it.
@@ -1380,12 +1425,44 @@ Instead of repeating full blocks, reference the template and (if needed) overrid
 * ActivationRequirement & ActiveAssignmentRequirement values are case‑sensitive and comma separated (avoid spaces unless inside list items array form).
 * Approvers only used when ApprovalRequired = true.
 * AuthenticationContext_* (if enabled) requires the referenced auth context to exist.
-* Group policies currently do not support AuthenticationContext_*.
+* AuthenticationContext_* is ignored for Group policies; you can keep it in shared templates, but it won’t be applied to Groups.
 * Use Verify-PIMPolicies.ps1 or Test-PIMPolicyDrift to audit drift after applying.
 * Keep templates minimal; AllOptions is illustrative — real production templates often exclude rarely used features.
 
 <a id="step-15"></a>
-## Step 15 — (Optional) CI/CD automation (GitHub Actions + Key Vault) [WORK IN PROGRESS]
+## Step 15 — Detect policy drift with Test-PIMPolicyDrift
+
+Goal: Verify that live policies match your declared configuration and catch out-of-band changes. Run this after Step 14 and after any apply to ensure compliance.
+
+**Note:** `Test-PIMPolicyDrift` is provided by the `EasyPIM.Orchestrator` module.
+
+What this does:
+- Compares effective Entra/Azure role policies to your JSON-defined expectations
+- Highlights differences per rule (enablement, durations, notifications, approvals, authentication context)
+- Works in non-destructive mode; ideal for scheduled audits
+
+Minimal usage (file config):
+```powershell
+Test-PIMPolicyDrift -ConfigFilePath "C:\Config\pim-config.json" -TenantId $env:TENANTID -SubscriptionId $env:SUBSCRIPTIONID
+```
+
+Key Vault usage:
+```powershell
+Test-PIMPolicyDrift -KeyVaultName MyPIMVault -SecretName PIMConfig -TenantId $env:TENANTID -SubscriptionId $env:SUBSCRIPTIONID
+```
+
+Options and tips:
+- Use -PolicyOperations to limit domains (e.g., EntraRoles only)
+- Use -OutputPath C:\Logs to export a timestamped JSON/CSV report for review
+- Pair with your pipeline to fail builds on detected drift
+- If Authentication Context is enabled, expect MFA to be absent from EndUser enablement by design
+
+Next: If drift is found, re-run Step 2/3/6/7 policy previews with -WhatIf to confirm the intended state, then apply.
+
+---
+
+<a id="step-16"></a>
+## Step 16 — (Optional) CI/CD automation (GitHub Actions + Key Vault) [WORK IN PROGRESS]
 
 Goal: Run the orchestrator automatically (or on demand) using the JSON config stored in Azure Key Vault.
 
@@ -1526,10 +1603,13 @@ jobs:
       - name: (Optional) Azure CLI version
         run: az version
 
-      - name: Import EasyPIM module and run orchestrator
+      - name: Import EasyPIM modules and run orchestrator
         shell: pwsh
         run: |
-          Import-Module ./EasyPIM/EasyPIM.psd1 -Force -Verbose
+          # Install required modules from PowerShell Gallery
+          Install-Module -Name EasyPIM -Force -Scope CurrentUser
+          Install-Module -Name EasyPIM.Orchestrator -Force -Scope CurrentUser
+          Import-Module EasyPIM.Orchestrator -Force -Verbose
           $apply = ('${{ github.event.inputs.apply }}' -eq 'true')
           $common = @('-KeyVaultName', $env:KEYVAULT_NAME, '-SecretName', $env:SECRET_NAME, '-TenantId', $env:TENANT_ID, '-SubscriptionId', $env:SUBSCRIPTION_ID, '-Mode', 'delta')
           if (-not $apply) { $common += '-WhatIf' }
