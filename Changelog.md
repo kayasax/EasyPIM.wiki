@@ -10,7 +10,6 @@
 - **NEW**: `-AllowProtectedRoles` parameter for `Invoke-EasyPIMOrchestrator`
   - Interactive confirmation required with `CONFIRM-PROTECTED-OVERRIDE` input
   - Enterprise-grade security controls for critical role policy changes
-  - Windows Event Log integration for audit compliance
 
 ### 🎯 **Protected Roles Coverage**
 - **Entra Roles**: Global Administrator, Privileged Role Administrator, Security Administrator, User Access Administrator
