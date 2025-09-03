@@ -1,6 +1,17 @@
 # 📋 EasyPIM Changelog
 
-> **Latest Updates**: Protected Roles Override System, Module Architecture Split, Enhanced User Experience
+### EasyPIM Core Releases
+- **v2.0.12** (2025-09-03): Syntax fixes, build validation restored
+- **v2.0.11** (2025-09-02): Gallery version checking, CI reliability
+- **v2.0.10** (2025-09-02): Stable release, module separation complete
+- **v2.0.x** (2025-08-27): Module split architecture implementation
+
+### EasyPIM.Orchestrator Releases
+- **v1.2.0** (2025-09-03): 🚨 Critical scope validation fix
+- **v1.1.9** (2025-09-03): Telemetry KeyVault fixes, variable corrections
+- **v1.1.8** (2025-08-31): Template merge feature, dependency optimization
+- **v1.1.7** (2025-08-30): ARM authentication improvements
+- **v1.0.x** (2025-08-27): Initial standalone orchestrator release
 
 ---
 
