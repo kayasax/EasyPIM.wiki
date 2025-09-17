@@ -1,8 +1,8 @@
 # 📋 EasyPIM Changelog
 
 ### EasyPIM Core Releases
-- **v2.0.12** (2025-09-03): Syntax fixes, build validation restored
-- **v2.0.11** (2025-09-02): Gallery version checking, CI reliability
+- **v2.0.27** (2025-09-17): Feat show-pimreport now support format(html/json/csv) and path fix issue 177
+- **v2.0.12** -> **v2.0.26**: Authentication improvement for using the module in pipeline  
 - **v2.0.10** (2025-09-02): Stable release, module separation complete
 - **v2.0.x** (2025-08-27): Module split architecture implementation
 
