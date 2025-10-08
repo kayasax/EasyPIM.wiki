@@ -7,6 +7,7 @@
 - **v2.0.x** (2025-08-27): Module split architecture implementation
 
 ### EasyPIM.Orchestrator Releases
+- **1.4.5**  (2025-10-08): support array policies ( [jeenvan](https://github.com/jeevanions) )
 - **v1.2.0** (2025-09-03): 🚨 Critical scope validation fix
 - **v1.1.9** (2025-09-03): Telemetry KeyVault fixes, variable corrections
 - **v1.1.8** (2025-08-31): Template merge feature, dependency optimization
