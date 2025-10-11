@@ -25,7 +25,7 @@
 ====
 
 ## EasyPIM Orchestrator
-https://github.com/kayasax/EasyPIM/wiki/Invoke%E2%80%90EasyPIMOrchestrator-step%E2%80%90by%E2%80%90step-guide[Step-by-step guide]
+https://github.com/kayasax/EasyPIM/blob/main/EasyPIM/Documentation/Step-by-step-Guide.md[Step-by-step guide]
 
 ## Use cases
 [%collapsible]
