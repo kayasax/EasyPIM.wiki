@@ -8,6 +8,7 @@
 - **v2.0.x** (2025-08-27): Module split architecture implementation
 
 ### EasyPIM.Orchestrator Releases
+- **v1.4.8** (2025-10-11): Enforced Global Administrator policy protection, ensuring orchestrator automation always skips modifications for this break-glass role.
 - **v1.4.7** (2025-10-11): Assignment reconciliation requires both scope and role to match, ignoring Azure’s status-only strings to prevent false “already present” results.
 - **1.4.5**  (2025-10-08): support array policies ( [jeenvan](https://github.com/jeevanions) )
 - **v1.2.0** (2025-09-03): 🚨 Critical scope validation fix
