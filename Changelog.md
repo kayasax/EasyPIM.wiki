@@ -1,12 +1,14 @@
 # 📋 EasyPIM Changelog
 
 ### EasyPIM Core Releases
+- **v2.0.30** (2025-10-11): Assignment reconciliation requires both scope and role to match, ignoring Azure’s status-only strings to prevent false “already present” results.
 - **v2.0.27** (2025-09-17): Feat show-pimreport now support format(html/json/csv) and path fix issue 177
 - **v2.0.12** -> **v2.0.26**: Authentication improvement for using the module in pipeline  
 - **v2.0.10** (2025-09-02): Stable release, module separation complete
 - **v2.0.x** (2025-08-27): Module split architecture implementation
 
 ### EasyPIM.Orchestrator Releases
+- **v1.4.7** (2025-10-11): Assignment reconciliation requires both scope and role to match, ignoring Azure’s status-only strings to prevent false “already present” results.
 - **1.4.5**  (2025-10-08): support array policies ( [jeenvan](https://github.com/jeevanions) )
 - **v1.2.0** (2025-09-03): 🚨 Critical scope validation fix
 - **v1.1.9** (2025-09-03): Telemetry KeyVault fixes, variable corrections
