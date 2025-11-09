@@ -1,6 +1,7 @@
 # 📋 EasyPIM Changelog
 
 ### EasyPIM Core Releases
+- **v2.0.32** (2025-11-009): refactor show-pimreport
 - **v2.0.30** (2025-10-11): Assignment reconciliation requires both scope and role to match, ignoring Azure’s status-only strings to prevent false “already present” results.
 - **v2.0.27** (2025-09-17): Feat show-pimreport now support format(html/json/csv) and path fix issue 177
 - **v2.0.12** -> **v2.0.26**: Authentication improvement for using the module in pipeline  
