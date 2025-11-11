@@ -1,5 +1,34 @@
 # 📋 EasyPIM Changelog
 
+## [EasyPIM Core 2.0.40] - 2025-11-11
+
+### Fixed
+- **Backup Resilience**: `Backup-PIMAzureResourcePolicy` now gracefully handles 404 errors when custom roles have PIM policies at child scopes (e.g., resource groups). Emits warning and continues backup instead of failing. Fixes #223.
+
+## [EasyPIM Core 2.0.39] - 2025-11-11
+
+### Enhanced
+- **Package Metadata**: Updated ProjectUri to GitHub Pages documentation site (https://kayasax.github.io/EasyPIM/)
+- **Discoverability**: Enhanced module descriptions emphasizing ease of use, automation capabilities, and overcoming portal/API limitations
+- **Tags**: Added comprehensive tags for better PowerShell Gallery discovery (RBAC, Identity, Security, Governance, Compliance, ARM, Graph)
+
+## [EasyPIM.Orchestrator 1.4.10] - 2025-11-11
+
+### Enhanced
+- **Graph Scope Optimization**: Graph authentication now only required for Entra/Group operations, not Azure-only operations. Contributed by @AzureStackNerd (PR #225).
+- **Package Metadata**: Enhanced description highlighting PIM-as-Code, configuration-driven deployment, and drift detection capabilities
+- **Tags**: Added PIM-as-Code, GitOps, Infrastructure-as-Code, Automation, Configuration-Management tags
+
+## [EasyPIM Core 2.0.38] - 2025-11-11
+
+### Fixed
+- **Report Accuracy**: Fixed unique users count in PIM activity reports to use `initiatedBy` property instead of `requestor`, resolving discrepancy with top requestors display.
+
+## [EasyPIM Core 2.0.37] - 2025-11-11
+
+### Enhanced
+- **Show-PIMReport** switch from graphjs to echart, design rework and add new insights
+
 ### EasyPIM Core Releases
 - **v2.0.32** (2025-11-009): refactor show-pimreport
 - **v2.0.30** (2025-10-11): Assignment reconciliation requires both scope and role to match, ignoring Azure’s status-only strings to prevent false “already present” results.
