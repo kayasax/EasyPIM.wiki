@@ -11,7 +11,7 @@ List active assignement defined for $rolename
 |Parameter|description|
 |---|---|
 |`$TenantID`| Entra ID TenantID|
-|`$rolename`| Subscription ID|
+|`$rolename`| rolename(s)|
 |`$PrincipalID`| Filter results by principal id|
 |`$PrincipalName`| Filter results by principal name|
 |`[switch]$summary`| get the most usefull info only|
